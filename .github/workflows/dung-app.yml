@@ -1,0 +1,32 @@
+name: Dung app Android
+# Dựng AAB (nộp CH Play) và APK chưa ký; kết quả đặt ở nhánh ket-qua. Thầy ký bằng tệp khoá riêng trên máy, không đưa khoá lên đây.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**']
+permissions: { contents: write }
+jobs:
+  dung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.13' }
+      - name: Dung AAB, APK
+        working-directory: android
+        run: |
+          gradle --no-daemon :app:bundleRelease :app:assembleRelease :app:assembleDebug :app:lintRelease
+          mkdir -p "$GITHUB_WORKSPACE/ra"
+          cp app/build/outputs/bundle/release/*.aab app/build/outputs/apk/release/*.apk app/build/outputs/apk/debug/*.apk "$GITHUB_WORKSPACE/ra/"
+          cp app/build/reports/lint-results-release.txt "$GITHUB_WORKSPACE/ra/" || true
+          A=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | tail -1); "$A" dump badging app/build/outputs/apk/release/*.apk | tee "$GITHUB_WORKSPACE/ra/thong-tin.txt"
+      - name: De ket qua o nhanh ket-qua
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/kq" && cp ra/* "$RUNNER_TEMP/kq/" || true
+          cd "$RUNNER_TEMP/kq" && git init -q -b ket-qua && git config user.name TK23KID && git config user.email tk23kid@gmail.com && git add -A && git commit -qm "Ket qua dung app ${{ github.run_number }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ket-qua
