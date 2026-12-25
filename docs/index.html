@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TK23KID Xưởng Mĩ thuật</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2340c8">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Xưởng Mĩ thuật">
+<script src="js/may-nha.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Ý đồ: chất liệu xưởng vẽ — giấy trắng, xanh lam ultramarine làm nền chủ, vàng nghệ hỗ trợ, đỏ son làm điểm nhấn */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#12141c);--ink:light-dark(#1b1d2a,#f1eee6);--mute:light-dark(#5d6072,#a9abb8);--card:light-dark(#ffffff,#1b1e2a);--line:light-dark(#e7e1d4,#2c3042);--blue:#2340c8;--blue2:light-dark(#e9edff,#1d2550);--sun:#f5b700;--red:#e2412b;--fh:'Baloo 2',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.05;margin:0}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;min-height:44px;font-weight:600}
+button:hover{border-color:var(--blue)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}button.on{background:var(--blue2);border-color:var(--blue);color:var(--ink)}
+button.ai{background:var(--red);color:#fff;border-color:var(--red)}
+select,input[type=text],textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;width:100%}
+input[type=range]{width:100%;accent-color:var(--blue);min-height:32px}
+label{font-size:14px;color:var(--mute);font-weight:500}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#nlTen{flex:1 1 55%;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid #e3dccb;font:inherit;background:#fff}
+#nlDsLuu{flex:1 1 55%;min-width:0}
+.akThayO{font-size:12px;min-height:32px;padding:4px 6px}
+.akToBox{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:8px 10px}.akToBox summary{cursor:pointer}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff}
+.bar{max-width:1240px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.brand b{font-family:var(--fh);font-size:28px;letter-spacing:.5px}.brand b i{font-style:normal;color:var(--sun)}
+.brand span{font-family:var(--fh);font-size:20px;opacity:.9}
+.mon{display:flex;gap:6px;flex-wrap:wrap}
+.mon button{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);min-height:38px;padding:5px 12px;font-size:14px}
+.mon button.on{background:#fff;color:var(--blue)}
+.mon button.sap{opacity:.65;border-style:dashed}
+nav.phong{max-width:1240px;margin:auto;padding:0 16px 12px;display:flex;gap:8px;overflow-x:auto}
+nav.phong a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);min-height:44px;display:flex;align-items:center}
+nav.phong a.on{background:var(--sun);color:#1b1d2a;border-color:var(--sun)}
+.tools{display:flex;gap:8px;align-items:center}
+.tools select{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35);width:auto}
+.tools select option{color:#1b1d2a}
+</style>
+<header>
+  <div class="bar">
+    <div class="brand"><b>TK<i>23</i>KID</b><span>Xưởng Mĩ thuật</span></div>
+    <div class="mon" id="mon" aria-label="Môn học"></div>
+    <div class="tools">
+      <select id="lop" aria-label="Lớp đang dạy"><option value="1">Lớp 1</option><option value="2">Lớp 2</option><option value="3" selected>Lớp 3</option><option value="4">Lớp 4</option><option value="5">Lớp 5</option></select>
+      <a class="ai2" id="banCai" href="https://tk23kid-xuong-mi-thuat.pages.dev/" target="_blank" rel="noopener" title="Bản cài được trên máy tính, điện thoại, máy tính bảng; dùng được khi không có mạng">⤓ Bản cài đặt</a><button class="ai2 hide" id="nutCai" title="Cài Xưởng Mĩ thuật như một ứng dụng">⤓ Cài ứng dụng</button><button class="ai2" id="nutOffline" title="Tải sẵn mô hình 3D để dùng khi không có mạng">Dùng không mạng</button><a class="ai2" id="banClaude" href="https://claude.ai/artifact/Hp566nbPLMsMQqw2eqA8uT" target="_blank" rel="noopener" title="Mở bản trong Claude để dùng Trợ lý AI và đồng bộ Hồ sơ học tập">Bản có AI ↗</a><button class="ai2" id="moAnhAI" title="Tạo ảnh chân thật bằng Gemini và đưa vào kho của web">★ Ảnh Gemini</button><button class="ai" id="moTroLy">Trợ lý AI</button>
+    </div>
+  </div>
+  <nav class="phong" id="phong" aria-label="Phòng học"></nav>
+</header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:16px}
+.room{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media(max-width:900px){.room{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:#e9e4d8;height:min(68vh,620px);min-height:380px;touch-action:none}
+@media(max-width:600px){.stage,.galStage{height:58vh!important;min-height:320px!important}.brand b{font-size:24px}}
+.stage canvas{display:block;width:100%;height:100%}
+.chip{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#1b1d2a;font-size:13px;padding:6px 12px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.side{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:14px}
+.side h2{font-size:30px}.side h3{font-size:19px;margin-bottom:6px}
+.side p{margin:0;color:var(--mute);font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 auto}
+.grp{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.ask{background:var(--blue2);border-radius:14px;padding:12px 14px;font-size:15px}
+.ask b{display:block;font-family:var(--fh);font-size:16px;color:var(--blue)}
+:root[data-theme=dark] .ask b{color:#9fb0ff}
+.out{white-space:pre-wrap;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;max-height:320px;overflow:auto}
+.note{font-size:13px;color:var(--mute)}
+/* khung ngắm */
+.vf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.vf i{display:block;box-shadow:0 0 0 9999px rgba(20,22,32,.42);outline:2px solid #fff;position:relative}
+.vf i.luoi{background:linear-gradient(90deg,transparent calc(33.33% - 1px),rgba(255,255,255,.8) calc(33.33% - 1px) calc(33.33% + 1px),transparent calc(33.33% + 1px) calc(66.66% - 1px),rgba(255,255,255,.8) calc(66.66% - 1px) calc(66.66% + 1px),transparent calc(66.66% + 1px)),linear-gradient(180deg,transparent calc(33.33% - 1px),rgba(255,255,255,.8) calc(33.33% - 1px) calc(33.33% + 1px),transparent calc(33.33% + 1px) calc(66.66% - 1px),rgba(255,255,255,.8) calc(66.66% - 1px) calc(66.66% + 1px),transparent calc(66.66% + 1px))}
+.nutFile{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;font-size:14px;color:var(--ink);cursor:pointer;flex:1 1 auto}.nutFile:hover{border-color:var(--blue)}.nutFile:focus-within{outline:3px solid var(--sun)}.anFile{position:absolute;width:1px;height:1px;opacity:0}
+.lamp{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+.lamp button{min-height:40px;padding:6px 10px;background:rgba(255,255,255,.92);color:#1b1d2a;border-color:transparent;font-size:14px}
+
+
+/* Kho ảnh Gemini */
+header a.ai2{display:inline-flex;align-items:center;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:12px;border:1px solid #fff}
+header .ai2{background:#fff;color:var(--blue);border-color:#fff}
+.akHop>.akKhung{max-width:980px}
+.akTab{display:flex;gap:6px;flex-wrap:wrap}.akTab button{flex:1 1 auto}
+.akLenh{display:grid;gap:10px;max-height:52vh;overflow:auto}
+.akThe{border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px}
+.akThe pre{white-space:pre-wrap;font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;margin:0;background:light-dark(#f7f4ec,#151824);padding:10px;border-radius:10px;max-height:180px;overflow:auto}
+.akGem{display:inline-flex;align-items:center;font-weight:600;color:var(--blue);min-height:44px}
+.akHang{display:grid;gap:10px;margin-top:10px}
+.akDong{display:grid;grid-template-columns:200px 1fr;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px}
+@media(max-width:600px){.akDong{grid-template-columns:1fr}}
+.akXem{border-radius:10px;width:200px;height:150px}
+.akForm{display:grid;gap:8px}.akForm label{font-size:13px;color:var(--mute)}
+.akLuoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:56vh;overflow:auto}
+.akO{border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;gap:4px;font-size:13px}
+.akO img{width:100%;height:100px;object-fit:contain;border-radius:8px;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px}
+.akO button{min-height:36px;padding:4px 8px}
+/* Xưởng hoa văn */
+.hvStage{position:relative;border-radius:20px;background:var(--card);border:1px solid var(--line);padding:10px;display:grid;place-items:center}
+.hvStage canvas{display:block;width:min(100%,74vh);aspect-ratio:1;height:auto;border-radius:14px;touch-action:none;cursor:crosshair;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.hvStage:fullscreen{border-radius:0;background:#1b1d2a}.hvStage:fullscreen canvas{width:min(96vw,96vh)}
+.hvBang{display:flex;flex-wrap:wrap;gap:6px}.hvO{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid rgba(0,0,0,.18)}
+.hvO.on{outline:3px solid var(--blue);outline-offset:2px}
+#hvMauTu{width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:none}
+#hvDoCv{width:100%;aspect-ratio:1;height:auto;border-radius:14px;background:light-dark(#f1ede4,#262a38)}
+.hvSo{font-weight:700;color:var(--ink);min-width:26px;text-align:right}
+</style>
+<main>
+<!-- PHÒNG 1: BÀN TĨNH VẬT -->
+<section class="room" id="r-tinh-vat">
+  <div>
+    <div class="stage" id="tvStage">
+      <div class="vf hide" id="vf"><i id="vfBox"></i></div>
+      <div class="chip" id="tvChip">Kéo vật để sắp xếp · Kéo nền để đổi góc nhìn</div>
+    </div>
+    <div class="modes" id="tvModes">
+      <button data-m="that" class="on">Ảnh thật</button>
+      <button data-m="dam">Đậm nhạt</button>
+      <button data-m="net">Nét viền</button>
+      <button data-m="khoi">Khối cơ bản</button>
+      <select id="tvBac" aria-label="Số mức đậm nhạt" style="width:auto"><option value="3">3 mức</option><option value="4">4 mức</option><option value="5" selected>5 mức</option></select>
+      <button id="tvKhung">Khung ngắm</button>
+      <button id="tvGoc4">4 góc nhìn</button><button id="tvVaoTranh" title="Chụp vật đang chọn (hoặc cả bàn) theo góc nhìn hiện tại, tách nền, đưa thành một lớp trong Tranh nhiều lớp">→ Vào tranh nhiều lớp</button>
+      <button id="tvAnh" class="pri">Lưu ảnh mẫu vẽ</button>
+    </div>
+  </div>
+  <aside class="side">
+    <div><h2>Bàn tĩnh vật</h2><p>Bày mẫu thật, xoay đèn, rồi chuyển sang đậm nhạt hoặc nét viền để các bé thấy hình, khối và sáng tối. Chọn một vật rồi bấm "4 góc nhìn" để in tờ quan sát.</p></div>
+    <div class="grp">
+      <h3>Kho vật mẫu</h3>
+      <div class="row"><select id="tvNhom" aria-label="Nhóm vật mẫu"></select><input type="text" id="tvTim" placeholder="Tìm vật mẫu…" aria-label="Tìm vật mẫu"></div>
+      <div class="sbKhoAnh" id="tvKho" style="height:250px"></div>
+      <p class="note" style="margin:0">Mô hình 3D thật từ Poly Haven (miễn phí, CC0). Bấm để đặt lên bàn.</p>
+      <select id="tvMau" aria-label="Bộ mẫu có sẵn"><option value="">Bộ mẫu có sẵn…</option><option value="goc">Bình gốm, táo, chanh</option><option value="qua">Quả và củ</option><option value="am">Bình có quai, bát gỗ, lựu</option><option value="tuong">Tượng chân dung, tượng ngựa, vỏ ốc</option><option value="xua">Đồ vật xưa</option><option value="khoi">Cầu, hộp, trụ, nón</option></select>
+      <div class="row"><label class="nutFile">+ Nhập mẫu GLB<input type="file" id="tvNhapGlb" accept=".glb,model/gltf-binary" class="anFile"></label><label class="nutFile">+ Ảnh quan sát<input type="file" id="tvAnhQS" accept="image/*" multiple class="anFile"></label><button id="tvXemQS">Xem ảnh</button></div>
+      <div id="tvSel" class="grp hide" style="border:0;padding:0">
+        <div class="row"><b id="tvSelTen" style="flex:1 1 auto"></b><a id="tvNguon" class="note hide" target="_blank" rel="noopener" style="flex:0 0 auto">Nguồn Poly Haven ↗</a></div>
+        <label>Kích thước <input type="range" id="tvSize" min="0.3" max="3" step="0.05"></label>
+        <label>Xoay vật <input type="range" id="tvRot" min="0" max="360" step="1"></label>
+        <div class="row"><button id="tvBo">Bỏ vật</button><button id="tvDup">Nhân đôi</button><button id="tvTach" class="hide">Tách rời</button><button id="tvTaiGlb" class="hide">↓ Tải GLB</button></div>
+      </div>
+    </div>
+    <div class="grp">
+      <h3>Ánh sáng</h3>
+      <label>Hướng đèn (trái ↔ phải) <input type="range" id="lAz" min="-180" max="180" value="-40"></label>
+      <label>Độ cao của đèn <input type="range" id="lEl" min="8" max="85" value="45"></label>
+      <label>Ánh sáng phụ <input type="range" id="lAmb" min="0" max="100" value="35"></label>
+      <div class="row" id="lMau"><button data-c="am" class="on">Đèn ấm</button><button data-c="trang">Trắng</button><button data-c="lanh">Đèn lạnh</button></div>
+    </div>
+    <div class="grp">
+      <h3>Gam màu</h3>
+      <div class="row" id="gam"><button data-g="tu-nhien" class="on">Tự nhiên</button><button data-g="nong">Nóng</button><button data-g="lanh">Lạnh</button><button data-g="ai" class="hide" id="gamAi">Bảng AI</button></div>
+      <div class="row"><select id="vfHuong" aria-label="Khổ giấy khung ngắm"><option value="ngang">Khung A4 ngang</option><option value="doc">Khung A4 dọc</option></select><label style="flex:0 0 auto;display:flex;gap:6px;align-items:center"><input type="checkbox" id="vfLuoi" checked> Lưới 1/3</label></div>
+      <div class="row"><button id="tvLuu">Lưu bố cục</button><button id="tvMo">Mở lại</button></div>
+    </div>
+    <div class="ask"><b>Dự đoán và kiểm chứng</b><span id="tvHoi">Nếu đưa đèn sang bên phải, bóng đổ của quả táo sẽ nằm ở đâu?</span></div>
+    <div class="grp aiBox">
+      <h3>Trợ lý AI</h3>
+      <div class="row"><button class="ai" id="aiHoi">Gợi ý câu hỏi quan sát</button><button id="aiBoCuc">Nhận xét bố cục</button></div>
+      <div class="out hide" id="aiTvOut"></div>
+    </div>
+  </aside>
+</section>
+
+<style>
+.wheelWrap{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:700px){.wheelWrap{grid-template-columns:minmax(0,1fr)}}
+#banhXe{width:100%;max-width:440px;margin:auto;display:block}
+#banhXe path{cursor:pointer;stroke:var(--card);stroke-width:3;transition:opacity .2s}
+#banhXe path.mo{opacity:.18}
+.loc{display:flex;gap:8px;flex-wrap:wrap}
+.loc button{min-height:40px;font-size:14px}
+.info{display:grid;gap:8px}
+.info .sw{height:90px;border-radius:16px;display:flex;align-items:flex-end;padding:10px;font-family:var(--fh);font-size:24px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.pha{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:16px;display:grid;gap:12px}
+.hu{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.hu .pot{height:110px;border-radius:50% 50% 18px 18px;display:flex;align-items:flex-end;justify-content:center;padding:8px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.hu big{font-family:var(--fh);font-size:34px}
+.pal{display:flex;gap:6px;flex-wrap:wrap}
+.pal button{width:44px;height:44px;padding:0;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.pal button.on{box-shadow:0 0 0 3px var(--blue)}
+.thang{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-radius:14px;overflow:hidden;height:64px}
+.thang div{display:flex;align-items:flex-end;justify-content:center;font-size:12px;padding:4px}
+.bang{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.bang div{height:70px;border-radius:12px;display:flex;align-items:flex-end;padding:6px;font-size:12px;font-weight:600}
+</style>
+<!-- PHÒNG 2: MÀU SẮC -->
+<section class="room hide" id="r-mau-sac">
+  <div>
+    <div class="wheelWrap">
+      <svg id="banhXe" viewBox="-210 -210 420 420" role="img" aria-label="Bánh xe 12 màu"></svg>
+      <div class="info">
+        <div class="loc" id="locMau"><button data-l="co-ban">Màu cơ bản</button><button data-l="thu-cap">Màu thứ cấp</button><button data-l="nong">Màu nóng</button><button data-l="lanh">Màu lạnh</button><button data-l="tat">Hiện tất cả</button></div>
+        <div class="sw" id="mauSw">Đỏ</div>
+        <div id="mauTxt"></div>
+        <div><label>Đậm nhạt của màu này (thêm trắng ↔ thêm đen)</label><div class="thang" id="thang"></div></div>
+      </div>
+    </div>
+    <div class="pha">
+      <h3 style="font-size:24px">Pha màu</h3>
+      <div class="hu">
+        <div><div class="pot" id="potA"></div></div><big>+</big><div><div class="pot" id="potB"></div></div><big>=</big><div><div class="pot" id="potC"></div></div>
+      </div>
+      <div class="row"><div><label>Lọ thứ nhất</label><div class="pal" id="palA"></div></div><div><label>Lọ thứ hai</label><div class="pal" id="palB"></div></div></div>
+      <label>Tỉ lệ pha (nhiều lọ 1 ↔ nhiều lọ 2) <input type="range" id="tiLe" min="0" max="100" value="50"></label>
+      <p class="note" style="margin:0">Pha theo hệ màu họa sĩ đỏ – vàng – lam, giống màu bột, màu nước của các bé.</p>
+    </div>
+  </div>
+  <aside class="side">
+    <div><h2>Phòng màu sắc</h2><p>Bấm vào từng ô màu để xem tên, nhóm màu và màu đối diện (bổ túc). Pha hai lọ màu để đoán kết quả trước khi xem.</p></div>
+    <div class="ask"><b>Dự đoán và kiểm chứng</b>Đỏ pha với vàng sẽ ra màu gì? Nếu cho nhiều vàng hơn thì màu thay đổi thế nào?</div>
+    <div class="grp aiBox">
+      <h3>Bảng màu theo chủ đề (AI)</h3>
+      <input type="text" id="chuDeMau" placeholder="Ví dụ: Lễ hội Ok Om Bok, Mùa xuân quê em">
+      <button class="ai" id="aiMau">Gợi ý bảng màu</button>
+      <div class="bang hide" id="bangAi"></div>
+      <div class="out hide" id="aiMauOut"></div>
+      <button class="hide" id="dungBang">Dùng bảng này cho bàn tĩnh vật</button>
+    </div>
+  </aside>
+</section>
+
+<style>
+.nlStage{position:relative;border-radius:20px;overflow:hidden;background:#fff;aspect-ratio:16/10;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.nlStage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.nlRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px;align-items:center;border-radius:10px;padding:2px}
+.nlRow.on{background:var(--blue2)}
+.nlRow button{min-height:38px;padding:4px 8px;font-size:14px;font-weight:500}
+.nlTen{text-align:left;border-color:transparent!important;background:transparent!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nlDs{display:grid;gap:2px;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px}
+.cong{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.cong button{min-height:40px;padding:6px 12px;font-size:14px}
+.sbStage{position:relative;border-radius:20px;overflow:hidden;background:#efe7d6;height:min(66vh,600px);min-height:380px;touch-action:none}
+.sbStage canvas{display:block;width:100%;height:100%}
+.sbStage:fullscreen{border-radius:0;height:100vh}
+</style>
+<!-- PHÒNG: XƯỞNG HOA VĂN -->
+<section class="room hide" id="r-hoa-van">
+  <div>
+    <div class="hvStage" id="hvStage"><canvas id="hvCanvas" width="1200" height="1200" aria-label="Khung vẽ hoa văn. Vẽ một nét, máy tự nhân ra theo cách sắp xếp."></canvas></div>
+    <div class="cong" id="hvCong" role="toolbar" aria-label="Công cụ vẽ"></div>
+    <div class="cong" style="margin-top:6px">
+      <button id="hvHoanTac">↶ Hoàn tác</button><button id="hvLamLai">↷ Làm lại</button><button id="hvXoa">Xóa hết</button><button id="hvPhat" class="pri">▶ Phát lại cách vẽ</button>
+      <button id="hvPng">Lưu PNG</button><button id="hvVaoTranh">→ Vào tranh nhiều lớp</button><button id="hvFull">⛶ Toàn màn hình</button>
+    </div>
+  </div>
+  <aside class="side">
+    <div><h2>Xưởng hoa văn</h2><p>Vẽ một nét, máy tự nhân ra theo cách sắp xếp đã chọn. Các bé thấy ngay nhịp điệu của chấm, nét, hình, màu, rồi ướm hoa văn lên đồ vật.</p></div>
+    <div class="grp">
+      <h3>Cách sắp xếp</h3>
+      <select id="hvKieu" aria-label="Cách sắp xếp"><option value="tam">Đối xứng quanh tâm</option><option value="diem">Đường diềm</option><option value="nen">Hoa văn kín nền</option></select>
+      <div class="row" id="hvTamDong"><label style="flex:0 0 auto">Số trục</label><select id="hvN" aria-label="Số trục đối xứng" style="flex:1 1 90px"><option value="1">1 (trái – phải)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>
+        <label style="display:flex;gap:6px;align-items:center;flex:0 0 auto"><input type="checkbox" id="hvGuong"> Soi gương</label></div>
+      <div class="row hide" id="hvODong"><select id="hvBien" aria-label="Cách lặp"></select>
+        <label style="display:flex;gap:8px;align-items:center;flex:1 1 100%">Số ô <input type="range" id="hvCot" min="2" max="8" step="1" style="flex:1"><span class="hvSo" id="hvCotSo"></span></label>
+        <p class="note" style="margin:0;flex:1 1 100%">Vẽ vào một ô bất kì, các ô khác tự giống theo. Ô viền vàng là ô gốc.</p></div>
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="hvLuoi" checked> Hiện đường trục, đường ô</label>
+    </div>
+    <div class="grp">
+      <h3>Nét, hình và màu</h3>
+      <div class="row hide" id="hvHinhDong"><select id="hvHinh" aria-label="Hình in"></select><label style="display:flex;gap:6px;align-items:center;flex:0 0 auto"><input type="checkbox" id="hvDac" checked> Tô đặc</label>
+        <p class="note" style="margin:0;flex:1 1 100%">Bấm để in hình; kéo để phóng to và xoay hình.</p></div>
+      <label style="display:flex;gap:8px;align-items:center">Độ to <input type="range" id="hvCo" min="3" max="48" step="1" style="flex:1"><span class="hvSo" id="hvCoSo"></span></label>
+      <div class="hvBang" id="hvMau" aria-label="Màu vẽ"></div>
+      <label style="display:flex;gap:8px;align-items:center">Màu khác <input type="color" id="hvMauTu" aria-label="Chọn màu khác"></label>
+      <label>Màu nền</label><div class="hvBang" id="hvNen" aria-label="Màu nền"></div>
+    </div>
+    <div class="grp">
+      <h3>Mẫu hoa văn</h3>
+      <div class="row"><select id="hvMauHV" aria-label="Mẫu hoa văn"></select><button id="hvMoMau" style="flex:0 0 auto">Mở mẫu</button></div>
+      <p class="note" style="margin:0">Mẫu được vẽ bằng nét nên mở ra sửa, thêm, phát lại từng bước được.</p>
+    </div>
+    <div class="grp">
+      <h3>Ướm lên đồ vật</h3>
+      <select id="hvDo" aria-label="Đồ vật"></select>
+      <canvas id="hvDoCv" width="600" height="600" aria-label="Hoa văn ướm lên đồ vật"></canvas>
+      <button id="hvLuuDo">Lưu ảnh đồ vật</button>
+      <p class="note" style="margin:0" id="hvGoiY"></p>
+    </div>
+  </aside>
+</section>
+
+<!-- PHÒNG: TRANH NHIỀU LỚP -->
+<section class="room hide" id="r-nhieu-lop">
+  <div>
+    <div class="nlStage" id="nlStage"><canvas id="nlCanvas" aria-label="Bức tranh ghép nhiều lớp"></canvas></div>
+    <div class="cong">
+      <button id="nlHoanTac">↶ Hoàn tác</button><button id="nlTroi">Dừng chuyển động</button><button id="nlSau">Xem chiều sâu</button><button id="nlDoan" class="pri">Đoán lớp ẩn</button>
+      <button id="nlLui">↓ Lùi lớp</button><button id="nlTien">↑ Tiến lớp</button><button id="nlDoi">Nhân đôi</button><button id="nlLat">Lật</button><button id="nlXoa">Xóa lớp</button>
+      <button id="nlPng">Lưu PNG</button><button id="nlFull">⛶ Toàn màn hình</button>
+    </div>
+  </div>
+  <aside class="side">
+    <div><h2>Tranh nhiều lớp</h2><p>Bức tranh ghép từ các lớp giấy cắt xếp chồng. Ẩn từng lớp để các bé đoán phía sau có gì, bật "Xem chiều sâu" để thấy lớp gần dịch nhiều, lớp xa dịch ít.</p></div>
+    <div class="grp">
+      <h3>Tranh mẫu</h3>
+      <select id="nlMau" aria-label="Tranh mẫu"><option value="xom-ven-song">Xóm ven sông</option><option value="pho-nho">Phố nhỏ của em</option><option value="san-truong">Sân trường em</option><option value="xom-ven-song-ai">Xóm ven sông – ảnh Gemini tái chế</option><option value="pho-nho-ai">Phố nhỏ – ảnh Gemini tái chế</option><option value="san-truong-ai">Sân trường – ảnh Gemini tái chế</option><option value="xom-ven-song-tc">Xóm ven sông – vật liệu tái chế</option><option value="pho-nho-tc">Phố nhỏ – vật liệu tái chế</option><option value="san-truong-tc">Sân trường – vật liệu tái chế</option><option value="trong">Tranh trống</option></select>
+      <div class="row"><select id="nlHinh" aria-label="Chọn hình để thêm"></select><button class="pri" id="nlThem" style="flex:0 0 auto">+ Hình</button></div>
+      <label class="row" style="gap:8px"><input type="file" id="nlNhap" accept="image/*" style="flex:1 1 100%"></label>
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="nlXoaNen" checked> Tự xóa nền trắng của ảnh nhập</label>
+      <p class="note" style="margin:0">Nhập được tranh vẽ của bé hoặc ảnh tạo bằng AI (nền trắng sẽ được xóa).</p>
+    </div>
+    <div class="grp">
+      <h3>Vật liệu tái chế &amp; chuyển động</h3>
+      <div class="row"><select id="nlChatKieu" aria-label="Chất liệu cho cả tranh"><option value="taiche">Tái chế hỗn hợp (gợi ý theo hình)</option><option value="carton">Toàn bìa carton</option><option value="bao">Toàn giấy báo</option><option value="dat">Toàn đất nặn</option><option value="nhua">Toàn chai nhựa</option><option value="vai">Toàn vải vụn</option><option value="goc">Giấy màu (gốc)</option></select><button id="nlChatCa" style="flex:0 0 auto">Áp cả tranh</button></div>
+      <button id="nlDongCa">Cho nhân vật chuyển động (chim bay, xuồng trôi, người đi…)</button>
+      <p class="note" style="margin:0">Chọn một hình để đổi riêng chất liệu và kiểu chuyển động của hình đó.</p>
+    </div>
+    <div class="grp">
+      <h3>Tranh đã lưu</h3>
+      <div class="row"><input id="nlTen" maxlength="40" placeholder="Tên tranh, vd: Xóm em – 3A" aria-label="Tên tranh"><button class="pri" id="nlLuu" style="flex:0 0 auto">Lưu</button></div>
+      <div class="row"><select id="nlDsLuu" aria-label="Tranh đã lưu"></select><button id="nlMo" style="flex:0 0 auto">Mở</button><button id="nlXoaLuu" style="flex:0 0 auto">Xóa</button></div>
+      <div class="row"><button id="nlTaiTep">⤓ Tải tệp tranh</button><button id="nlMoTepNut">Mở tệp tranh</button><input type="file" id="nlMoTep" accept=".tk23,.json,application/json" hidden></div>
+      <p class="note" style="margin:0">Lưu giữ nguyên từng lớp để mở ra sửa tiếp. Tệp tranh (.tk23) mang sang máy khác được. Từ Bàn tĩnh vật bấm "→ Vào tranh nhiều lớp" để đưa vật mẫu 3D vào đây.</p>
+    </div>
+    <div id="nlSel" class="grp hide" style="padding-top:0;border:0"><b id="nlSelTen"></b><label>Kích thước <input type="range" id="nlCo" min="0.1" max="3" step="0.02"></label><div class="row"><label style="flex:1">Chất liệu<select id="nlChat"></select></label><label style="flex:1">Chuyển động<select id="nlDongSel"></select></label></div><p class="note" style="margin:0">Kéo chấm tròn ở góc để phóng to, thu nhỏ.</p></div>
+    <div class="grp"><h3>Các lớp</h3><p class="note" id="nlSoLop" style="margin:0"></p><div class="nlDs" id="nlDs"></div></div>
+    <div class="ask"><b>Dự đoán và kiểm chứng</b>Lớp nào ở gần nhất? Vì sao cây dừa ở xa lại nhỏ hơn cây dừa ở gần?</div>
+    <div class="grp aiBox"><h3>Trợ lý AI</h3><button class="ai" id="nlAi">Gợi ý câu hỏi xa – gần</button><div class="out hide" id="nlAiOut"></div></div>
+  </aside>
+</section>
+
+<!-- PHÒNG: SA BÀN GIẤY -->
+<style>
+.sbKho{grid-column:1/-1}
+.sbDau{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.sbDau h2{font-size:34px}.sbDau p{margin:4px 0 0;color:var(--mute)}
+.sbLoc{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sbLoc button{min-height:40px;padding:6px 14px}
+.sbLuoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.sbThe{display:grid;gap:2px;padding:0 0 12px;text-align:left;border-radius:18px;overflow:hidden;align-content:start}
+.sbThe .sbAnh{aspect-ratio:8/5;background:#eee6d6}.sbThe img{width:100%;height:100%;object-fit:cover;display:block}
+.sbThe small{padding:8px 12px 0;color:var(--blue);font-weight:600}:root[data-theme=dark] .sbThe small{color:#9fb0ff}
+.sbThe b{padding:0 12px;font-family:var(--fh);font-size:20px;line-height:1.15}.sbThe span{padding:0 12px;font-size:13px;color:var(--mute);font-weight:400}
+.sbCongCu{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.sbCongCu label{display:flex;gap:6px;align-items:center;font-size:13px}.sbCongCu input[type=range]{width:110px}
+.sbCongCu select{width:auto}.sbCongCu button{min-height:40px;padding:6px 12px;font-size:14px}
+.sbKhoAnh{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));grid-auto-rows:98px;gap:6px;height:300px;overflow:auto;padding:2px;border:1px solid var(--line);border-radius:12px}
+.sbO{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:4px;min-height:0;height:98px;overflow:hidden;font-size:12px;font-weight:500;border-radius:10px}.sbO canvas{width:72px;height:54px}.sbO span{line-height:1.2;text-align:center}
+.sbGap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:center;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}.sbGap.hide{display:none}
+.sbGapTranh{position:relative;border-radius:10px;overflow:hidden;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}.sbGapTranh canvas{display:block;width:100%;height:auto}
+#sbGapVach{position:absolute;left:0;right:0;height:44px;margin-top:-22px;touch-action:none;cursor:ns-resize}#sbGapVach::before{content:"";position:absolute;left:0;right:0;top:20px;border-top:4px dashed #e2412b;filter:drop-shadow(0 0 1px #fff)}
+#sbGapVach span{position:absolute;right:8px;top:8px;background:#e2412b;color:#fff;font-size:13px;font-weight:700;line-height:28px;padding:0 12px;border-radius:14px}#sbGapVach:focus-visible{outline:3px solid var(--blue);outline-offset:-8px}
+.sbGapNut{display:grid;gap:8px}.sbGapNut p{margin:0}.sbGapNut label{display:flex;gap:8px;align-items:center;font-size:14px}.sbGapNut input[type=range]{flex:1;min-width:0;min-height:32px}.sbGapHang{display:flex;flex-wrap:wrap;gap:8px}.sbGapHang button{min-height:44px;padding:6px 12px;font-size:14px}
+#sbTayGap{position:absolute;right:10px;top:0;width:52px;height:52px;margin-top:-26px;min-height:0;padding:0;border-radius:50%;background:#e2412b;color:#fff;border:3px solid #fff;font-size:24px;line-height:1;touch-action:none;cursor:ns-resize;box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:3}#sbTayGap.hide,#sbTayGap.khuat{display:none}
+@media(max-width:700px){.sbGap{grid-template-columns:minmax(0,1fr)}#sbTayGap{width:44px;height:44px;margin-top:-22px;right:6px}}
+.sbDau2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sbDau2 h2{font-size:28px}
+</style>
+<section class="room hide" id="r-sa-ban">
+  <div id="sbKho" class="sbKho">
+    <div class="sbDau"><div><h2>Kho sa bàn giấy</h2><p>17 chủ đề theo chương trình Mĩ thuật lớp 1–5. Chọn một chủ đề để dựng sa bàn có chiều sâu.</p></div>
+      <div class="sbLoc"><div class="sbLoc" id="sbLocLop"></div><input type="text" id="sbTim" placeholder="Tìm chủ đề, bài học…" aria-label="Tìm chủ đề" style="width:220px"><span class="note" id="sbDem"></span></div></div>
+    <div class="sbLuoi" id="sbLuoi"></div>
+  </div>
+  <div id="sbVung" class="hide">
+    <div class="sbStage" id="sbStage"><div class="chip">Kéo tấm giấy để dời chỗ · Kéo nền để xoay sa bàn</div><button id="sbTayGap" class="sbNen hide" aria-label="Kéo tranh lên xuống để khớp đường gấp" title="Kéo tranh lên xuống qua nếp gấp">↕</button></div>
+    <div class="sbGap sbNen hide">
+      <div class="sbGapTranh" id="sbGapTranh"><canvas id="sbGapVe" width="720" height="405"></canvas><div id="sbGapVach" role="slider" tabindex="0" aria-label="Đường gấp" aria-orientation="vertical" aria-valuemin="40" aria-valuemax="93"><span>Đường gấp ↕</span></div></div>
+      <div class="sbGapNut"><b>Nền gấp một tranh</b><p class="note">Kéo vạch đỏ tới chân nhà, chân cây. Phần trên dựng làm hậu cảnh, phần dưới nằm ra làm sàn.</p>
+        <label>Phóng tranh <input type="range" id="sbGapZ" min="1" max="2.5" step=".01"></label>
+        <label>Trải sàn <input type="range" id="sbGapS" min="0" max="1" step=".01"></label>
+        <div class="sbGapHang"><button id="sbGapLai">Về mức gợi ý</button><button id="sbGapIn">In tờ nền gấp</button><button id="sbGapChon">Tranh của thầy…</button><input type="file" id="sbGapTep" accept="image/*" hidden></div></div>
+    </div>
+    <div class="sbCongCu">
+      <select id="sbDang" aria-label="Dạng sa bàn"></select>
+      <button data-goc="chinh-dien">Chính diện</button><button data-goc="tu-tren">Từ trên</button><button data-goc="mac-dinh">Mặc định</button>
+      <label>Xoay <input type="range" id="sbXoayCanh" min="-90" max="90" value="0"></label>
+      <label>Góc cao <input type="range" id="sbGocCao" min="5" max="85" value="27"></label>
+      <label>Zoom <input type="range" id="sbZoom" min="4" max="18" step=".1" value="10.5"></label>
+      <label id="sbMoWrap" class="hide">Mở gập <input type="range" id="sbMo" min="0" max="1" step=".01" value="1"></label>
+      <label class="sbBac hide">Số thanh <select id="sbSoThanh" aria-label="Số thanh"><option value="3">3 thanh</option><option value="4">4 thanh</option><option value="5">5 thanh</option></select></label><label class="sbTangNoi hide">Kiểu <select id="sbKieuTang" aria-label="Kiểu thiệp nhiều tầng"></select></label><button class="sbThiep hide on" id="sbThanhMau">Thanh: hòa nền</button><button class="sbThiep hide" id="sbXepThanh">Dán hình lên thanh</button><button class="sbBac hide" id="sbKhuon">In khuôn thiệp</button>
+    </div>
+    <div class="cong">
+      <button id="sbVeKho">← Kho chủ đề</button><button id="sbLapMau">Lắp mẫu</button><button id="sbDung" class="pri">Dựng sa bàn</button><button id="sbTach">Tách các lớp</button><button id="sbDongBat" class="on">Dừng chuyển động</button>
+      <button id="sbHoanTac">↶ Hoàn tác</button><button id="sbLuu">Lưu</button><button id="sbMoLai">Mở lại</button>
+      <button id="sbAnh">Lưu ảnh</button><button id="sbIn">In bộ hình A4</button><button id="sbQuay">Xoay quanh</button><button id="sbChieu">⛶ Trình chiếu</button>
+    </div>
+  </div>
+  <aside class="side hide" id="sbBen">
+    <div><div class="sbDau2"><h2 id="sbTen">Sa bàn giấy</h2></div><p id="sbNhan" style="color:var(--blue);font-weight:600"></p></div>
+    <div class="grp"><div class="row"><label style="flex:1">Phông nền<select id="sbPhong"></select></label><label style="flex:1">Mặt đế<select id="sbMat"></select></label></div></div>
+    <div class="grp">
+      <h3>Kho ảnh rời</h3>
+      <div class="row"><select id="sbLoai" aria-label="Nhóm ảnh"></select><input type="text" id="sbTimAnh" placeholder="Tìm hình ảnh…" aria-label="Tìm hình ảnh"></div>
+      <div class="sbKhoAnh" id="sbKhoAnh"></div>
+      <input type="file" id="sbNhap" accept="image/*" aria-label="Nhập hình">
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sbXoaNen" checked> Tự xóa nền trắng</label>
+      <p class="note" style="margin:0">Nhập tranh bé vẽ hoặc ảnh AI nền trắng: hình thành tấm giấy đứng.</p>
+      <button id="sbAnhAI">★ Lệnh Gemini cho chủ đề này</button>
+    </div>
+    <div id="sbSel" class="grp hide"><b id="sbSelTen"></b>
+      <label>Cỡ hình <input type="range" id="sbCo" min="0.3" max="2.5" step="0.05"></label>
+      <label>Góc xoay <input type="range" id="sbXoay" min="0" max="360" step="1"></label>
+      <div class="row"><label style="flex:1">Chất liệu<select id="sbChat"></select></label><label style="flex:1">Chuyển động<select id="sbDongSel"></select></label></div>
+      <button id="sbDi" class="pri" style="min-height:48px">▶ Cho đi</button>
+      <div class="row"><button id="sbLat">Lật ngang</button><button id="sbRieng">Xem riêng</button><button id="sbTaiHinh">↓ Hình rời</button></div>
+      <div class="row"><button id="sbLui">↓ Lùi lớp</button><button id="sbTien">↑ Tiến lớp</button><button id="sbDoi">Nhân đôi</button><button id="sbXoa">Xóa hình</button></div>
+    </div>
+    <div class="grp"><h3>Vật liệu tái chế &amp; chuyển động</h3>
+      <div class="row"><select id="sbChatKieu" aria-label="Chất liệu cho cả sa bàn"><option value="taiche">Tái chế hỗn hợp (gợi ý theo hình)</option><option value="carton">Toàn bìa carton</option><option value="bao">Toàn giấy báo</option><option value="dat">Toàn đất nặn</option><option value="nhua">Toàn chai nhựa</option><option value="vai">Toàn vải vụn</option><option value="goc">Giấy màu (gốc)</option></select><button id="sbChatCa" style="flex:0 0 auto">Áp cả sa bàn</button></div>
+      <button id="sbDongCa">Cho nhân vật chuyển động</button>
+      <p class="note" style="margin:0">Tái chế hỗn hợp: phông và đế bìa carton, cây giấy báo, nhân vật đất nặn, xuồng – sông chai nhựa.</p></div>
+    <div class="grp"><h3>Các lớp</h3><p class="note" id="sbSoLop" style="margin:0"></p><div class="nlDs" id="sbLop"></div></div>
+    <div class="ask"><b>Dự đoán và kiểm chứng</b><span id="sbHoi"></span></div>
+    <div class="grp aiBox"><h3>Trợ lý AI</h3><button class="ai" id="sbAi">Nhận xét sa bàn</button><div class="out hide" id="sbAiOut"></div></div>
+  </aside>
+</section>
+
+<style>
+.galStage{position:relative;border-radius:20px;overflow:hidden;background:#2b2a33;height:min(66vh,600px);min-height:380px;touch-action:none}
+.galStage canvas{display:block;width:100%;height:100%}
+.galStage:fullscreen,.stage:fullscreen,.nlStage:fullscreen{border-radius:0;height:100vh!important}
+.galNut{position:absolute;right:12px;top:12px;display:flex;gap:6px}.galNut button{background:rgba(20,18,16,.72);color:#fff;border-color:rgba(255,255,255,.25);backdrop-filter:blur(6px)}.galNut button.on{background:#f5b700;color:#1b1d2a}
+.galCap{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);background:rgba(20,18,16,.78);color:#fff;padding:10px 18px;border-radius:14px;display:grid;text-align:center;max-width:80%;backdrop-filter:blur(6px)}.galCap b{font-family:var(--fh);font-size:22px}.galCap .capNut{margin-top:6px;min-height:34px;padding:4px 10px;font-size:13px;background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3);justify-self:center}.galCap span{font-size:14px;color:#f5d37a}
+.galStage .chip{top:auto}
+.pad{position:absolute;left:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,48px);gap:6px}
+.pad button{background:rgba(255,255,255,.9);color:#1b1d2a;border:0;padding:0;font-size:20px}
+.pad .e{visibility:hidden}
+.ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.ds button{padding:0;overflow:hidden;text-align:left;display:grid;border-radius:14px}
+.ds img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#ddd}
+.ds span{padding:8px 10px;font-size:14px}
+.xem img{width:100%;border-radius:12px;display:block}
+.xem dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px}.xem dt{color:var(--mute)}.xem dd{margin:0}
+</style>
+<!-- PHÒNG 3: PHÒNG TRANH 3D -->
+<section class="room hide" id="r-phong-tranh">
+  <div>
+    <div class="galStage" id="galStage">
+      <div class="chip">Kéo để nhìn quanh · Phím mũi tên để đi · Bấm vào tranh để xem</div>
+      <div class="galNut"><button id="galTour">▶ Tham quan tự động</button><button id="galFull" aria-label="Toàn màn hình">⛶</button></div>
+      <div class="galCap hide" id="galCap"></div>
+      <div class="pad"><span class="e"></span><button data-k="f" aria-label="Đi tới">↑</button><span class="e"></span><button data-k="l" aria-label="Quay trái">←</button><button data-k="b" aria-label="Lùi lại">↓</button><button data-k="r" aria-label="Quay phải">→</button></div>
+    </div>
+    <div class="row" style="margin-top:12px"><select id="galLop" aria-label="Chọn phòng của lớp" style="flex:2 1 200px"></select><button id="galTruoc" style="flex:0 0 auto">‹ Phòng trước</button><b id="galTrang" style="flex:0 0 auto;padding:0 6px"></b><button id="galSau" style="flex:0 0 auto">Phòng tiếp ›</button></div>
+    <div class="ds" id="dsTranh"></div>
+  </div>
+  <aside class="side">
+    <div><h2>Phòng tranh 3D</h2><p id="galMo">Trưng bày sản phẩm của các bé như một bảo tàng nhỏ. Phụ huynh mở link là đi dạo xem được.</p></div>
+    <div class="xem grp hide" id="xemTranh">
+      <img id="xemImg" alt="">
+      <dl><dt>Sản phẩm</dt><dd id="xemTen"></dd><dt>Của</dt><dd id="xemLop"></dd><dt>Chủ đề</dt><dd id="xemCd"></dd></dl>
+      <div class="out hide" id="xemNx"></div>
+      <div class="row aiBox"><button class="ai" id="aiNx">AI gợi ý nhận xét</button></div>
+      <div class="row"><button id="xemXoa" class="hide">Gỡ khỏi phòng tranh</button></div>
+    </div>
+    <form class="grp" id="formTranh">
+      <h3>Treo tranh mới</h3>
+      <input type="file" id="fTranh" accept="image/*" aria-label="Ảnh sản phẩm">
+      <input type="text" id="fTen" placeholder="Tên sản phẩm (ví dụ: Ngôi nhà của em)">
+      <div class="row"><input type="text" id="fLop" placeholder="Lớp (ví dụ: 3/2)"><input type="text" id="fCd" placeholder="Chủ đề"></div>
+      <button class="pri" type="submit" id="fGui">Treo lên tường</button>
+      <p class="note">Chỉ chụp sản phẩm, không chụp mặt các bé. Không ghi họ tên đầy đủ.</p>
+      <p class="note" id="galTrangThai"></p>
+      <p class="note">Tranh thầy đưa lên Phòng tranh trong app Hồ sơ học tập sẽ tự chuyển sang đây mỗi ngày, xếp vào phòng của từng lớp.</p>
+    </form>
+  </aside>
+</section>
+</main>
+
+<style>
+.drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:-20px 0 40px rgba(0,0,0,.18);display:flex;flex-direction:column;z-index:20;transform:translateX(105%);transition:transform .25s}
+.drawer.mo{transform:none}
+.drawer header{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.drawer header h2{font-size:24px;margin-right:auto}
+.drawer header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.chat{flex:1;overflow:auto;padding:16px;display:grid;gap:10px;align-content:start}
+.msg{padding:10px 12px;border-radius:14px;white-space:pre-wrap;font-size:15px;max-width:92%}
+.msg.u{background:var(--blue);color:#fff;justify-self:end}.msg.a{background:var(--blue2)}
+.goiY{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px}
+.goiY button{font-size:13px;min-height:36px;padding:6px 10px;font-weight:500}
+.nhap{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.modal{position:fixed;inset:0;background:rgba(10,12,20,.6);display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}
+.modal>div{background:var(--card);border-radius:20px;padding:16px;max-width:900px;width:100%;display:grid;gap:10px;max-height:92vh;overflow:auto}
+.modal img{width:100%;border-radius:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1b1d2a;color:#fff;padding:10px 16px;border-radius:12px;z-index:40;font-size:15px}
+footer{max-width:1240px;margin:8px auto 24px;padding:0 16px;font-size:13px;color:var(--mute)}
+.ai-off .aiBox{opacity:.55}
+</style>
+<aside class="drawer" id="drawer" aria-label="Trợ lý AI">
+  <header style="background:var(--red);color:#fff"><h2>Trợ lý Mĩ thuật</h2><button id="xoaChat">Làm mới</button><button id="dongTroLy" aria-label="Đóng">✕</button></header>
+  <div class="chat" id="chat"><div class="msg a">Chào thầy! Em có thể gợi ý câu hỏi gợi mở, trò chơi khởi động, cách hướng dẫn các bé vẽ, hoặc ý tưởng cho từng chủ đề.</div></div>
+  <div class="goiY" id="goiY"></div>
+  <form class="nhap" id="formChat"><input type="text" id="chatIn" placeholder="Hỏi trợ lý…" aria-label="Câu hỏi cho trợ lý"><button class="ai" type="submit">Gửi</button></form>
+</aside>
+<div class="modal hide" id="modal"><div><div class="row"><h3 id="modalTit" style="font-size:22px">Ảnh mẫu vẽ</h3><button id="modalDong" style="flex:0 0 auto">Đóng ✕</button></div><img id="modalImg" alt="Ảnh mẫu vẽ đã chụp"><p class="note" id="modalNote">Nhấn giữ (điện thoại) hoặc chuột phải (máy tính) vào ảnh để lưu.</p></div></div>
+<div class="toast hide" id="toast"></div>
+<footer>© TK23KID – TingKim · tk23kid@gmail.com · Hình giấy cắt và mô hình 3D vẽ bằng code.</footer>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.add('hide'),2600)};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+/* ===== KHUNG ĐA MÔN =====
+   Thêm môn mới: thêm một mục vào MON với danh sách phòng, rồi viết phần dựng phòng tương ứng. */
+const MON=[
+  {id:'mi-thuat',ten:'Mĩ thuật',phong:[{id:'tinh-vat',ten:'Bàn tĩnh vật'},{id:'mau-sac',ten:'Phòng màu sắc'},{id:'hoa-van',ten:'Xưởng hoa văn'},{id:'nhieu-lop',ten:'Tranh nhiều lớp'},{id:'sa-ban',ten:'Sa bàn giấy'},{id:'phong-tranh',ten:'Phòng tranh 3D'}]},
+  {id:'khoa-hoc',ten:'Khoa học',sap:true},{id:'lich-su-dia-li',ten:'Lịch sử & Địa lí',sap:true},{id:'tin-hoc',ten:'Tin học',sap:true}
+];
+const monHT=MON[0];
+$('#mon').innerHTML=MON.map(m=>`<button data-id="${m.id}" class="${m.sap?'sap':'on'}">${m.ten}${m.sap?' · sắp mở':''}</button>`).join('');
+$('#mon').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.classList.contains('sap'))toast('Môn này sẽ mở sau khi phần Mĩ thuật chạy ổn định.')});
+$('#phong').innerHTML=monHT.phong.map(p=>`<a href="#${p.id}" data-id="${p.id}">${p.ten}</a>`).join('');
+const khoiDong={};
+function route(){
+  const id=monHT.phong.some(p=>p.id===location.hash.slice(1))?location.hash.slice(1):'tinh-vat';
+  monHT.phong.forEach(p=>$('#r-'+p.id).classList.toggle('hide',p.id!==id));
+  $$('#phong a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
+  if(!khoiDong[id]){khoiDong[id]=true;const f={'tinh-vat':()=>napPhong('./js/tinh-vat.js').then(a=>{tv=a}),'mau-sac':initMau,'phong-tranh':initGal,'nhieu-lop':()=>napPhong('./js/nhieu-lop.js'),'sa-ban':()=>napPhong('./js/sa-ban.js'),'hoa-van':()=>napPhong('./js/hoa-van.js')}[id];f()}
+  window.dispatchEvent(new Event('resize'));
+}
+document.getElementById('moAnhAI').onclick=()=>import('./js/kho-anh-ai.js').then(m=>m.moKho({toast,lop:()=>LOP})).catch(e=>toast('Chưa mở được kho ảnh: '+(e?.message||'')));
+function napPhong(duong){return import(duong).then(m=>m.khoiDong({$,$$,toast,luuAnh,NEN,aiLoi,sample:()=>sample,lop:()=>LOP})).catch(e=>{console.error(e);toast('Chưa mở được phòng này: '+(e?.message||''))})}
+let LOP=store.get('tk23-lop')||'3';$('#lop').value=LOP;
+$('#lop').onchange=()=>{LOP=$('#lop').value;store.set('tk23-lop',LOP)};
+
+/* ===== TRỢ LÝ AI (khả năng "sample" của trang) ===== */
+let sample=null;
+const NEN='Bạn là trợ lý cho thầy Kim Tính, giáo viên Mĩ thuật tiểu học (lớp 1–5) ở Vĩnh Long, dạy theo Chương trình GDPT 2018. Viết tiếng Việt ngắn gọn, rõ, đúng thuật ngữ Mĩ thuật tiểu học (chấm, nét, hình, khối, màu sắc, đậm nhạt, bố cục, không gian, cân bằng, tương phản, nhịp điệu, nhấn mạnh). Gọi học sinh là "các bé". Không sáo rỗng, không dùng biểu tượng cảm xúc.';
+const aiLoi=e=>e?.code==='not_granted'?'Trợ lý AI chưa được bật cho trang này.':e?.code==='rate_limited'?'Trợ lý đang bận, thầy thử lại sau ít phút.':'Chưa gọi được trợ lý: '+(e?.message||'lỗi không rõ');
+function canAI(){if(!sample){toast('Trợ lý AI chỉ chạy khi mở trang trong Claude.');return false}return true}
+window.claude?.use?.('sample').then(s=>{sample=s;document.body.classList.toggle('ai-off',!s)}).catch(()=>{});
+document.body.classList.add('ai-off');
+
+/* ===== XUẤT ẢNH ===== */
+let dl=null;window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
+async function luuAnh(canvas,ten){
+  const url=canvas.toDataURL('image/png');
+  if(dl){try{const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));await dl.save({filename:ten,data:blob});toast('Đã lưu '+ten);return}catch(e){}}
+  $('#modalImg').src=url;$('#modal').classList.remove('hide');
+}
+$('#modalDong').onclick=()=>$('#modal').classList.add('hide');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.add('hide')};addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.add('hide')});
+
+let tv=null;
+/* ==========================================================
+   PHÒNG 2: MÀU SẮC
+   ========================================================== */
+function initMau(){
+  const BX=[['Vàng','#FEE133','co-ban','nong'],['Vàng cam','#FABC02','bac-ba','nong'],['Cam','#FB8C00','thu-cap','nong'],['Đỏ cam','#FD5308','bac-ba','nong'],['Đỏ','#E53222','co-ban','nong'],['Đỏ tím','#B0185A','bac-ba','chuyen'],['Tím','#7B1FA2','thu-cap','lanh'],['Lam tím','#3D2AA4','bac-ba','lanh'],['Lam','#1E5BD8','co-ban','lanh'],['Lam lục','#0E93B8','bac-ba','lanh'],['Lục','#43A047','thu-cap','lanh'],['Vàng lục','#C3DC2B','bac-ba','chuyen']];
+  const NHOM={'co-ban':'Màu cơ bản','thu-cap':'Màu thứ cấp (pha từ hai màu cơ bản)','bac-ba':'Màu bậc ba (pha màu cơ bản với màu thứ cấp bên cạnh)'};
+  const NL={nong:'Màu nóng – gợi cảm giác ấm áp, rực rỡ',lanh:'Màu lạnh – gợi cảm giác mát mẻ, yên tĩnh',chuyen:'Màu chuyển tiếp giữa nóng và lạnh'};
+  const PHA={'Cam':'Đỏ + Vàng','Lục':'Vàng + Lam','Tím':'Đỏ + Lam'};
+  const svg=$('#banhXe');let html='';
+  BX.forEach((m,i)=>{const a0=(i*30-105)*Math.PI/180,a1=((i+1)*30-105)*Math.PI/180,R=200,r=78;
+    const p=(R0,a)=>`${(R0*Math.cos(a)).toFixed(1)} ${(R0*Math.sin(a)).toFixed(1)}`;
+    html+=`<path data-i="${i}" fill="${m[1]}" d="M${p(r,a0)} L${p(R,a0)} A${R} ${R} 0 0 1 ${p(R,a1)} L${p(r,a1)} A${r} ${r} 0 0 0 ${p(r,a0)}Z"><title>${m[0]}</title></path>`});
+  html+=`<circle r="70" fill="var(--card)"/><text id="bxTen" text-anchor="middle" dy="8" style="font:800 22px var(--fh);fill:var(--ink)"></text>`;svg.innerHTML=html;
+  let cur=4;
+  function xem(i){cur=i;const m=BX[i],bt=BX[(i+6)%12];$('#mauSw').style.background=m[1];$('#mauSw').textContent=m[0];$('#bxTen').textContent=m[0];
+    const t=$('#mauTxt');t.textContent='';[NHOM[m[2]]+(PHA[m[0]]?' · '+PHA[m[0]]:''),NL[m[3]],'Màu bổ túc (đối diện): '+bt[0]+'. Đặt cạnh nhau, hai màu làm nhau nổi bật hơn.'].forEach(s=>{const p=document.createElement('p');p.style.margin='0 0 4px';p.textContent=s;t.append(p)});
+    const c=new THREE.Color(m[1]);$('#thang').innerHTML=[.75,.5,.25,0,-.25,-.5,-.75].map(k=>{const x=c.clone().lerp(new THREE.Color(k>0?'#fff':'#000'),Math.abs(k));const l=.2126*x.r+.7152*x.g+.0722*x.b;return`<div style="background:#${x.getHexString()};color:${l>.5?'#222':'#fff'}">${k>0?'nhạt':k<0?'đậm':'gốc'}</div>`}).join('');
+    $$('#banhXe path').forEach(p=>p.style.strokeWidth=(+p.dataset.i===i||+p.dataset.i===(i+6)%12)?'7':'3')}
+  svg.onclick=e=>{const p=e.target.closest('path');if(p)xem(+p.dataset.i)};
+  $('#locMau').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;$$('#locMau button').forEach(x=>x.classList.toggle('on',x===b&&l!=='tat'));
+    $$('#banhXe path').forEach(p=>{const m=BX[+p.dataset.i];p.classList.toggle('mo',l!=='tat'&&!(m[2]===l||m[3]===l))})};
+  xem(4);
+  // pha màu RYB (Gossett & Chen)
+  const CUBE=[[1,1,1],[1,1,0],[1,0,0],[1,.5,0],[.1,.32,.8],[0,.62,.25],[.5,.05,.55],[.13,.1,.09]];
+  function ryb2rgb(r,y,b){const out=[0,0,0];for(let c=0;c<3;c++){const f=(i)=>CUBE[i][c];
+    const x0=f(0)*(1-b)+f(4)*b,x1=f(2)*(1-b)+f(6)*b,x2=f(1)*(1-b)+f(5)*b,x3=f(3)*(1-b)+f(7)*b;
+    const y0=x0*(1-y)+x2*y,y1=x1*(1-y)+x3*y;out[c]=y0*(1-r)+y1*r}return out}
+  const LO=[['Đỏ',[1,0,0]],['Vàng',[0,1,0]],['Lam',[0,0,1]],['Trắng',[0,0,0]],['Đen',[1,1,1]]];
+  const hex=v=>'#'+new THREE.Color(...ryb2rgb(...v)).getHexString();
+  let A=0,B=1;
+  const veLo=(id,sel)=>{$(id).innerHTML=LO.map((l,i)=>`<button data-i="${i}" class="${i===sel?'on':''}" style="background:${hex(l[1])}" aria-label="${l[0]}"></button>`).join('')};
+  function pha(){veLo('#palA',A);veLo('#palB',B);const t=+$('#tiLe').value/100,a=LO[A][1],bb=LO[B][1],v0=a.map((x,i)=>x*(1-t)+bb[i]*t),mx=Math.max(...v0),tg=Math.max(...a)*(1-t)+Math.max(...bb)*t,v=v0.map(x=>mx?x*tg/mx:0);
+    const st=(id,h,txt)=>{const c=new THREE.Color(h),l=.2126*c.r+.7152*c.g+.0722*c.b;$(id).style.background=h;$(id).style.color=l>.6?'#222':'#fff';$(id).style.textShadow=l>.6?'none':'';$(id).textContent=txt};st('#potA',hex(LO[A][1]),LO[A][0]);st('#potB',hex(LO[B][1]),LO[B][0]);
+    let gan=BX.map((m,i)=>[i,new THREE.Color(m[1])]);const kq=new THREE.Color(...ryb2rgb(...v));
+    let best=null,d=9;gan.forEach(([i,c])=>{const dd=Math.hypot(c.r-kq.r,c.g-kq.g,c.b-kq.b);if(dd<d){d=dd;best=i}});
+    st('#potC','#'+kq.getHexString(),d<.28?'gần '+BX[best][0]:'màu mới')}
+  $('#palA').onclick=e=>{const b=e.target.closest('button');if(b){A=+b.dataset.i;pha()}};$('#palB').onclick=e=>{const b=e.target.closest('button');if(b){B=+b.dataset.i;pha()}};
+  $('#tiLe').oninput=pha;pha();
+
+  // AI bảng màu
+  let bangHT=null;
+  $('#aiMau').onclick=async()=>{if(!canAI())return;const cd=$('#chuDeMau').value.trim();if(!cd){toast('Thầy nhập chủ đề trước nhé.');return}
+    const o=$('#aiMauOut');o.classList.remove('hide');o.textContent='Đang chọn màu…';$('#bangAi').classList.add('hide');$('#dungBang').classList.add('hide');
+    try{const v=await sample.json(`${NEN}\n\nĐề xuất một bảng 5 màu cho chủ đề "${cd}" để các bé lớp ${LOP} vẽ tranh (màu sáp, màu bột). Trả về JSON đúng dạng: {"mau":[{"hex":"#RRGGBB","ten":"tên màu tiếng Việt dễ hiểu"}],"y_tuong":"2–3 câu: màu nào cho mảng chính, màu nào làm điểm nhấn, gam nóng hay lạnh và vì sao"}`);
+      const ds=(v?.mau||[]).filter(m=>/^#[0-9a-f]{6}$/i.test(m?.hex)).slice(0,5);if(!ds.length)throw{message:'trợ lý không trả về màu hợp lệ'};
+      bangHT=ds.map(m=>m.hex);const b=$('#bangAi');b.textContent='';ds.forEach(m=>{const d=document.createElement('div');const c=new THREE.Color(m.hex);const l=.2126*c.r+.7152*c.g+.0722*c.b;d.style.background=m.hex;d.style.color=l>.55?'#222':'#fff';d.textContent=String(m.ten||'');b.append(d)});
+      b.classList.remove('hide');o.textContent=String(v?.y_tuong||'');$('#dungBang').classList.remove('hide')}catch(e){o.textContent=aiLoi(e)}};
+  $('#dungBang').onclick=()=>{if(!bangHT)return;location.hash='tinh-vat';setTimeout(()=>tv?.datGamAI(bangHT),60);toast('Đã đưa bảng màu lên bàn tĩnh vật.')};
+}
+
+/* ==========================================================
+   PHÒNG 3: PHÒNG TRANH 3D
+   ========================================================== */
+function initGal(){
+  const stage=$('#galStage');
+  const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputColorSpace=THREE.SRGBColorSpace;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.08;stage.prepend(ren.domElement);
+  const scene=new THREE.Scene();scene.background=new THREE.Color('#201c18');
+  const cam=new THREE.PerspectiveCamera(60,1,.1,60);cam.position.set(0,1.6,3.8);
+  const W=14,D=10,H=4.2;
+  const veTex=(w,h,f,lap)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;if(lap){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...lap)}t.anisotropy=4;return t};
+  // sàn gỗ bóng
+  const sanTex=veTex(1024,1024,(g)=>{for(let r=0;r<16;r++){let x=-(r%3)*120;while(x<1024){const l=220+Math.random()*260,c=[ '#8a5a36','#94633d','#7d5030','#a06b42'][Math.floor(Math.random()*4)];g.fillStyle=c;g.fillRect(x,r*64,l,64);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x,r*64,2,64);for(let k=0;k<6;k++){g.fillStyle='rgba(255,255,255,.04)';g.fillRect(x,r*64+Math.random()*64,l,2)}x+=l}g.fillStyle='rgba(0,0,0,.3)';g.fillRect(0,r*64,1024,2)}},[3,2]);
+  const san=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshStandardMaterial({map:sanTex,roughness:.38,metalness:.05}));san.rotation.x=-Math.PI/2;scene.add(san);
+  const tran=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshStandardMaterial({color:'#f7f4ee',roughness:1}));tran.rotation.x=Math.PI/2;tran.position.y=H;scene.add(tran);
+  [[-3,-2],[3,-2],[-3,2],[3,2]].forEach(([x,z])=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(1.6,.5),new THREE.MeshBasicMaterial({color:'#efe4cf'}));p.rotation.x=Math.PI/2;p.position.set(x,H-.01,z);scene.add(p)});
+  const vuaTex=veTex(512,512,(g)=>{g.fillStyle='#f1ebdf';g.fillRect(0,0,512,512);for(let i=0;i<9000;i++){g.fillStyle=`rgba(${Math.random()>.5?'255,255,255':'120,100,80'},.05)`;g.fillRect(Math.random()*512,Math.random()*512,2,2)}},[4,1.5]);
+  const tMat=new THREE.MeshStandardMaterial({map:vuaTex,roughness:1}),tChinh=new THREE.MeshStandardMaterial({color:'#1f3d8f',roughness:.95});
+  const TUONG=[[0,-D/2,0,W,tChinh],[0,D/2,Math.PI,W,tMat],[-W/2,0,Math.PI/2,D,tMat],[W/2,0,-Math.PI/2,D,tMat]];
+  TUONG.forEach(([x,z,r,w,m])=>{const t=new THREE.Mesh(new THREE.PlaneGeometry(w,H),m);t.position.set(x,H/2,z);t.rotation.y=r;scene.add(t);
+    const op=new THREE.Mesh(new THREE.PlaneGeometry(w,.9),new THREE.MeshStandardMaterial({color:m===tChinh?'#182f70':'#d8ccb6',roughness:.9}));op.position.set(x,.45,z);op.rotation.y=r;op.translateZ(.012);scene.add(op);
+    const nep=new THREE.Mesh(new THREE.BoxGeometry(w,.05,.04),new THREE.MeshStandardMaterial({color:'#c9a45c',metalness:.6,roughness:.35}));nep.position.set(x,.92,z);nep.rotation.y=r;nep.translateZ(.03);scene.add(nep);
+    const len=new THREE.Mesh(new THREE.BoxGeometry(w,.12,.05),new THREE.MeshStandardMaterial({color:'#2b211a',roughness:.6}));len.position.set(x,.06,z);len.rotation.y=r;len.translateZ(.03);scene.add(len)});
+  scene.add(new THREE.HemisphereLight('#fff4e6','#4a3a2c',1));const dl1=new THREE.DirectionalLight('#ffe9cf',.7);dl1.position.set(2,6,4);scene.add(dl1);
+  // vệt đèn rọi
+  const quangTex=veTex(256,256,(g)=>{const r=g.createRadialGradient(128,150,4,128,150,128);r.addColorStop(0,'rgba(255,236,200,.55)');r.addColorStop(.55,'rgba(255,228,180,.2)');r.addColorStop(1,'rgba(255,228,180,0)');g.fillStyle=r;g.fillRect(0,0,256,256)});
+  const bongTex=veTex(256,256,(g)=>{g.filter='blur(14px)';g.fillStyle='rgba(0,0,0,.55)';g.fillRect(40,40,176,176)});
+  // ghế, cây
+  const goSam=new THREE.MeshStandardMaterial({color:'#5a3b26',roughness:.5}),den=new THREE.MeshStandardMaterial({color:'#1c1c1c',roughness:.4,metalness:.4});
+  const ghe=new THREE.Group();const mat=new THREE.Mesh(new THREE.BoxGeometry(2.4,.1,.62),goSam);mat.position.y=.46;ghe.add(mat);[-1,1].forEach(s=>{const c=new THREE.Mesh(new THREE.BoxGeometry(.08,.42,.5),den);c.position.set(s*1.05,.21,0);ghe.add(c)});ghe.position.set(0,0,.6);scene.add(ghe);
+  [[-W/2+.6,-D/2+.6],[W/2-.6,-D/2+.6],[-W/2+.6,D/2-.6],[W/2-.6,D/2-.6]].forEach(([x,z])=>{const c=new THREE.Group();const chau=new THREE.Mesh(new THREE.CylinderGeometry(.28,.22,.55,24),new THREE.MeshStandardMaterial({color:'#e6dccb',roughness:.7}));chau.position.y=.275;c.add(chau);
+    for(let i=0;i<9;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.22+Math.random()*.1,12,10),new THREE.MeshStandardMaterial({color:i%2?'#2f7d3b':'#3e9448',roughness:.8}));l.position.set((Math.random()-.5)*.5,.75+Math.random()*.7,(Math.random()-.5)*.5);l.scale.y=1.5;c.add(l)}c.position.set(x,0,z);scene.add(c)});
+  // chữ trên tường
+  function bangChu(w,h,f){const t=veTex(w,h,f);return new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false})}
+  const tieuDe=new THREE.Mesh(new THREE.PlaneGeometry(9,.9),new THREE.MeshBasicMaterial({transparent:true}));tieuDe.position.set(0,3.55,-D/2+.03);scene.add(tieuDe);
+  function datTieuDe(a,b){tieuDe.material.map?.dispose();tieuDe.material.map=veTex(2000,200,(g)=>{g.textAlign='center';g.fillStyle='#ffffff';g.font="800 96px 'Baloo 2',sans-serif";g.fillText(a,1000,105);g.fillStyle='#f5b700';g.font="600 46px 'Be Vietnam Pro',sans-serif";g.fillText(b,1000,180)});tieuDe.material.needsUpdate=true}
+  const cuaVao=new THREE.Mesh(new THREE.PlaneGeometry(6,1.3),bangChu(1600,350,(g)=>{g.textAlign='center';g.fillStyle='#1f3d8f';g.font="800 120px 'Baloo 2',sans-serif";g.fillText('TK23KID',800,150);g.fillStyle='#5a4a3a';g.font="600 64px 'Be Vietnam Pro',sans-serif";g.fillText('Xưởng Mĩ thuật · Phòng tranh của các bé',800,270)}));cuaVao.position.set(0,2.9,D/2-.03);cuaVao.rotation.y=Math.PI;scene.add(cuaVao);
+  // vị trí treo tranh
+  const O=[];[-4.5,-1.5,1.5,4.5].forEach(x=>O.push({p:[x,1.85,-D/2+.04],r:0}));[-2.8,0,2.8].forEach(z=>{O.push({p:[-W/2+.04,1.85,z],r:Math.PI/2});O.push({p:[W/2-.04,1.85,z],r:-Math.PI/2})});[-4.5,4.5].forEach(x=>O.push({p:[x,1.85,D/2-.04],r:Math.PI}));
+  O.forEach(o=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(3.2,3.2),new THREE.MeshBasicMaterial({map:quangTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));q.position.set(...o.p);q.position.y=2.05;q.rotation.y=o.r;q.translateZ(.006);scene.add(q);
+    const n=new THREE.Vector3(0,0,1).applyAxisAngle(new THREE.Vector3(0,1,0),o.r);const f=new THREE.Group();const than=new THREE.Mesh(new THREE.CylinderGeometry(.07,.05,.26,16),den);than.rotation.x=Math.PI/2.6;f.add(than);
+    const bong=new THREE.Mesh(new THREE.CircleGeometry(.05,16),new THREE.MeshBasicMaterial({color:'#fff3d6'}));bong.position.set(0,-.06,.1);bong.rotation.x=Math.PI/2.6;f.add(bong);f.position.set(o.p[0]+n.x*1.3,H-.25,o.p[2]+n.z*1.3);f.rotation.y=o.r+Math.PI;scene.add(f)});
+  const nhom=new THREE.Group();scene.add(nhom);
+  function the(t){return veTex(640,330,(g)=>{g.fillStyle='#fffdf8';g.fillRect(0,0,640,330);g.fillStyle='#c9a45c';g.fillRect(0,0,10,330);g.fillStyle='#1b1d2a';g.font="700 46px 'Be Vietnam Pro',sans-serif";
+    const tu=String(t.ten||'Sản phẩm').split(' ');let d='',y=74;for(const w of tu){if(g.measureText(d+w).width>580&&d){g.fillText(d.trim(),34,y);y+=54;d=''}d+=w+' '}if(y<140)g.fillText(d.trim(),34,y);
+    g.fillStyle='#2340c8';g.font="600 34px 'Be Vietnam Pro',sans-serif";g.fillText([t.nhan,t.lop?'Lớp '+t.lop:''].filter(Boolean).join(' · '),34,y+62);g.fillStyle='#6b6d7a';g.font="italic 400 26px 'Be Vietnam Pro',sans-serif";g.fillText(String(t.chuDe||'').slice(0,40),34,y+108)})}
+  let lanTreo=0;
+  async function treo(ds){const my=++lanTreo;nhom.clear();for(let i=0;i<Math.min(ds.length,O.length);i++){const t=ds[i];if(!t.img){try{t.img=await taiAnh(t.url)}catch(e){continue}}if(my!==lanTreo)return;const o=O[i];const img=t.img;const ar=img.width/img.height||1.33;let w=2,h=w/ar;if(h>1.75){h=1.75;w=h*ar}
+    const grp=new THREE.Group();grp.position.set(...o.p);grp.rotation.y=o.r;
+    const bo=new THREE.Mesh(new THREE.PlaneGeometry(w+.9,h+.9),new THREE.MeshBasicMaterial({map:bongTex,transparent:true,depthWrite:false}));bo.position.set(.06,-.09,.003);grp.add(bo);
+    const vien=new THREE.Mesh(new THREE.BoxGeometry(w+.42,h+.42,.07),new THREE.MeshStandardMaterial({color:'#2a1f17',roughness:.45,metalness:.1}));vien.position.z=.035;grp.add(vien);
+    const nepV=new THREE.Mesh(new THREE.BoxGeometry(w+.3,h+.3,.072),new THREE.MeshStandardMaterial({color:'#c9a45c',metalness:.7,roughness:.32}));nepV.position.z=.04;grp.add(nepV);
+    const passe=new THREE.Mesh(new THREE.PlaneGeometry(w+.26,h+.26),new THREE.MeshStandardMaterial({color:'#fbf8f1',roughness:1}));passe.position.z=.077;grp.add(passe);
+    const tex=new THREE.Texture(img);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;tex.needsUpdate=true;
+    const tranh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:tex,emissive:'#ffffff',emissiveMap:tex,emissiveIntensity:.32,roughness:.9}));tranh.position.z=.079;tranh.userData.idx=i;grp.add(tranh);
+    const nh=new THREE.Mesh(new THREE.PlaneGeometry(.64,.33),new THREE.MeshStandardMaterial({map:the(t),roughness:.9,emissive:'#ffffff',emissiveMap:null,emissiveIntensity:0}));nh.position.set(w/2+.21+.4,-h/2+.1,.012);nh.userData.idx=i;grp.add(nh);
+    grp.userData.slot=o;nhom.add(grp)}}
+  // điều khiển đi lại
+  let yaw=0,pitch=-.04,keoNhin=null,muc=null,tour=null;const keys={};
+  const dungTour=()=>{if(tour){tour=null;$('#galTour').classList.remove('on');$('#galTour').textContent='▶ Tham quan tự động'}};
+  ren.domElement.addEventListener('pointerdown',e=>{dungTour();keoNhin={x:e.clientX,y:e.clientY,yaw,pitch,moved:false};ren.domElement.setPointerCapture(e.pointerId)});
+  ren.domElement.addEventListener('pointermove',e=>{if(!keoNhin)return;const dx=e.clientX-keoNhin.x,dy=e.clientY-keoNhin.y;if(Math.abs(dx)+Math.abs(dy)>4){keoNhin.moved=true;$('#galCap').classList.add('hide')}yaw=keoNhin.yaw+dx*.005;pitch=THREE.MathUtils.clamp(keoNhin.pitch+dy*.003,-.5,.5);muc=null});
+  ren.domElement.addEventListener('pointerup',e=>{const k=keoNhin;keoNhin=null;if(k&&!k.moved){const r=ren.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);const h=ray.intersectObjects(nhom.children,true).find(x=>x.object.userData.idx!=null);if(h)moTranh(h.object.userData.idx,true)}});
+  addEventListener('keydown',e=>{if(stage.offsetParent===null||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;const m={ArrowUp:'f',ArrowDown:'b',ArrowLeft:'l',ArrowRight:'r',w:'f',s:'b',a:'l',d:'r'}[e.key];if(m){keys[m]=1;e.preventDefault();muc=null;dungTour();$('#galCap').classList.add('hide')}});
+  addEventListener('keyup',e=>{const m={ArrowUp:'f',ArrowDown:'b',ArrowLeft:'l',ArrowRight:'r',w:'f',s:'b',a:'l',d:'r'}[e.key];if(m)keys[m]=0});
+  $$('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=1;muc=null;dungTour();$('#galCap').classList.add('hide')});['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>keys[k]=0))});
+  $('#galTour').onclick=()=>{if(tour){dungTour();return}if(!dsHien.length)return;tour={i:-1,t:99};$('#galTour').classList.add('on');$('#galTour').textContent='■ Dừng tham quan'};
+  $('#galFull').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen?.())?.catch?.(()=>toast('Trình duyệt chưa cho toàn màn hình ở đây.'))};
+  function coGian(){const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  new ResizeObserver(coGian).observe(stage);
+  let t0=performance.now();
+  ren.setAnimationLoop(t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;if(stage.offsetParent===null&&!document.fullscreenElement)return;
+    if(tour){tour.t+=dt;if(tour.t>5.5){tour.t=0;tour.i=(tour.i+1)%Math.max(1,Math.min(dsHien.length,nhom.children.length));moTranh(tour.i,true,true)}}
+    if(keys.l)yaw+=dt*1.6;if(keys.r)yaw-=dt*1.6;const sp=(keys.f?1:0)-(keys.b?1:0);
+    if(sp){cam.position.x-=Math.sin(yaw)*sp*dt*2.6;cam.position.z-=Math.cos(yaw)*sp*dt*2.6}
+    if(muc){cam.position.lerp(muc.p,.06);let dy=muc.yaw-yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));yaw+=dy*.06;pitch+=(-.02-pitch)*.06}
+    cam.position.x=THREE.MathUtils.clamp(cam.position.x,-W/2+.8,W/2-.8);cam.position.z=THREE.MathUtils.clamp(cam.position.z,-D/2+.8,D/2-.8);
+    cam.rotation.set(pitch,yaw,0,'YXZ');ren.render(scene,cam)});
+
+  // tranh minh họa (vẽ bằng code)
+  function veMau(i){const c=document.createElement('canvas');c.width=800;c.height=600;const g=c.getContext('2d');g.lineCap=g.lineJoin='round';
+    const sky=['#8fd3ff','#ffe08a','#7fd6c9','#ffc9a3'][i];g.fillStyle=sky;g.fillRect(0,0,800,600);
+    const nang=(x,y,r)=>{g.fillStyle='#ffcc00';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='#ff9800';g.lineWidth=8;for(let k=0;k<12;k++){const a=k*Math.PI/6;g.beginPath();g.moveTo(x+Math.cos(a)*(r+12),y+Math.sin(a)*(r+12));g.lineTo(x+Math.cos(a)*(r+40),y+Math.sin(a)*(r+40));g.stroke()}};
+    if(i===0){g.fillStyle='#6cc04a';g.fillRect(0,400,800,200);nang(660,110,55);g.fillStyle='#e74c3c';g.beginPath();g.moveTo(170,260);g.lineTo(330,150);g.lineTo(490,260);g.fill();g.fillStyle='#fff3c4';g.fillRect(200,260,260,180);g.fillStyle='#8e5a2b';g.fillRect(300,330,60,110);g.fillStyle='#4aa3df';g.fillRect(225,290,55,45);g.fillRect(385,290,55,45);g.fillStyle='#2e7d32';g.beginPath();g.arc(620,330,70,0,7);g.fill();g.fillStyle='#6d4c41';g.fillRect(605,380,30,80)}
+    if(i===1){g.fillStyle='#f2c230';for(let y=300;y<600;y+=40){g.beginPath();g.moveTo(0,y);for(let x=0;x<=800;x+=40)g.lineTo(x,y+(x/40%2?-14:14));g.lineTo(800,600);g.lineTo(0,600);g.fill();g.fillStyle=y%80?'#e0a91a':'#f2c230'}nang(150,120,50);g.fillStyle='#c0392b';g.beginPath();g.moveTo(520,330);g.lineTo(580,250);g.lineTo(640,330);g.fill();g.strokeStyle='#5d4037';g.lineWidth=10;g.beginPath();g.moveTo(580,330);g.lineTo(580,440);g.moveTo(580,360);g.lineTo(540,400);g.moveTo(580,360);g.lineTo(620,400);g.stroke()}
+    if(i===2){g.fillStyle='#2f86c9';g.fillRect(0,0,800,600);[['#ff7043',220,250],['#ffd54f',520,180],['#ec407a',420,420],['#66bb6a',640,380]].forEach(([c0,x,y])=>{g.fillStyle=c0;g.beginPath();g.ellipse(x,y,70,40,0,0,7);g.fill();g.beginPath();g.moveTo(x-60,y);g.lineTo(x-110,y-35);g.lineTo(x-110,y+35);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x+35,y-8,10,0,7);g.fill();g.fillStyle='#000';g.beginPath();g.arc(x+37,y-8,5,0,7);g.fill()});g.strokeStyle='#43a047';g.lineWidth=12;[60,120,740].forEach(x=>{g.beginPath();g.moveTo(x,600);g.quadraticCurveTo(x+40,480,x,360);g.stroke()})}
+    if(i===3){g.fillStyle='#2b7bb9';g.fillRect(0,360,800,240);nang(640,100,50);g.fillStyle='#d32f2f';g.beginPath();g.moveTo(80,330);g.quadraticCurveTo(400,430,730,300);g.lineTo(700,360);g.quadraticCurveTo(400,430,110,370);g.fill();g.fillStyle='#ffca28';for(let x=150;x<680;x+=40)g.fillRect(x,350+Math.sin(x/90)*10,16,16);g.strokeStyle='#4e342e';g.lineWidth=6;for(let x=170;x<660;x+=45){g.beginPath();g.moveTo(x,345);g.lineTo(x-25,300);g.stroke();g.fillStyle='#ffe0b2';g.beginPath();g.arc(x-25,290,10,0,7);g.fill()}}
+    return c}
+  const MAU=[{ten:'Ngôi nhà của em',lop:'2/1',chuDe:'Gia đình'},{ten:'Mùa lúa chín',lop:'3/2',chuDe:'Quê hương'},{ten:'Đàn cá tung tăng',lop:'1/3',chuDe:'Thế giới dưới nước'},{ten:'Đua ghe Ngo',lop:'5/1',chuDe:'Lễ hội quê em'}].map((t,i)=>({...t,mau:true,img:veMau(i)}));
+  let ds=[],db=null,assets=null,lopHT='',trang=0,dangXem=null,dsHien=[];
+  const taiAnh=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src});
+  const soLop=l=>String(l).split('/').map(n=>n.padStart(3,'0')).join('/');
+  function locLop(){const list=ds.length?ds:MAU;return lopHT?list.filter(t=>t.lop===lopHT):list}
+  function veDieuKhien(){const lops=[...new Set(ds.map(t=>t.lop).filter(Boolean))].sort((x,y)=>soLop(x).localeCompare(soLop(y)));
+    const sel=$('#galLop');sel.textContent='';const o0=document.createElement('option');o0.value='';o0.textContent=ds.length?`Tất cả lớp (${ds.length})`:'Tranh minh họa';sel.append(o0);
+    lops.forEach(l=>{const o=document.createElement('option');o.value=l;o.textContent=`Lớp ${l} (${ds.filter(t=>t.lop===l).length})`;sel.append(o)});
+    if(lopHT&&!lops.includes(lopHT))lopHT='';sel.value=lopHT;
+    const n=Math.max(1,Math.ceil(locLop().length/O.length));trang=Math.min(trang,n-1);$('#galTrang').textContent=`Phòng ${trang+1} / ${n}`;$('#galTruoc').disabled=trang===0;$('#galSau').disabled=trang>=n-1}
+  function hienThi(){veDieuKhien();const all=locLop();dsHien=all.slice(trang*O.length,(trang+1)*O.length);treo(dsHien);{const n=Math.max(1,Math.ceil(all.length/O.length));datTieuDe(!ds.length?'Phòng tranh minh họa':lopHT?'Phòng tranh lớp '+lopHT:'Phòng tranh các lớp',`${all.length} sản phẩm · phòng ${trang+1}/${n}`)}
+    const hs=ds.filter(t=>t.nguon==='hoso').length;
+    $('#galMo').textContent=ds.length?(lopHT?`Phòng của lớp ${lopHT}: ${all.length} sản phẩm.`:`Đang trưng bày ${ds.length} sản phẩm của ${new Set(ds.map(t=>t.lop)).size} lớp.`)+(hs?` ${hs} tranh lấy từ app Hồ sơ học tập.`:''):'Đang treo 4 tranh minh họa (vẽ mẫu, không phải của học sinh). Treo tranh thật của các bé ở khung bên dưới.';
+    const box=$('#dsTranh');box.textContent='';all.forEach((t,i)=>{const b=document.createElement('button');const im=document.createElement('img');im.alt=t.ten||'';im.loading='lazy';im.src=t.url||t.img.toDataURL('image/jpeg',.7);const s=document.createElement('span');s.textContent=(t.ten||'Sản phẩm')+(t.nhan?' · '+t.nhan:'')+(t.lop&&!lopHT?' · '+t.lop:'');b.append(im,s);b.onclick=()=>{const p=Math.floor(i/O.length);if(p!==trang){trang=p;hienThi()}moTranh(i%O.length,true)};box.append(b)})}
+  $('#galLop').onchange=e=>{lopHT=e.target.value;trang=0;hienThi();$('#xemTranh').classList.add('hide')};
+  $('#galTruoc').onclick=()=>{if(trang>0){trang--;hienThi()}};$('#galSau').onclick=()=>{trang++;hienThi()};
+  function moTranh(i,bay,tuDong){const t=dsHien[i];if(!t)return;dangXem=t;{const c=$('#galCap');c.textContent='';const b=document.createElement('b');b.textContent=t.ten||'Sản phẩm';const sp=document.createElement('span');sp.textContent=[t.nhan,t.lop?'Lớp '+t.lop:'',t.chuDe].filter(Boolean).join(' · ');const nx=document.createElement('button');nx.className='capNut';nx.textContent='Thông tin & nhận xét ↓';nx.onclick=ev=>{ev.stopPropagation();$('#xemTranh').scrollIntoView({behavior:'smooth',block:'start'})};c.append(b,sp,nx);c.classList.remove('hide')}if(tuDong){const grp=nhom.children.find(g=>g.children.some(c=>c.userData.idx===i));if(grp){const o=grp.userData.slot,n=new THREE.Vector3(0,0,1).applyAxisAngle(new THREE.Vector3(0,1,0),o.r);muc={p:new THREE.Vector3(...o.p).add(n.multiplyScalar(3)).setY(1.65),yaw:o.r}}return}$('#xemTranh').classList.remove('hide');$('#xemImg').src=t.url||t.img.toDataURL('image/jpeg',.85);$('#xemTen').textContent=t.ten||'';$('#xemLop').textContent=(t.nhan?t.nhan+' · ':'')+(t.lop||'');$('#xemCd').textContent=t.chuDe||'';
+    const nx=$('#xemNx');nx.textContent=t.nhanXet||'';nx.classList.toggle('hide',!t.nhanXet);$('#xemXoa').classList.toggle('hide',!(assets&&t.id&&t.nguon!=='hoso'));
+    const grp=nhom.children.find(g=>g.children.some(c=>c.userData.idx===i));if(bay&&grp){const o=grp.userData.slot,n=new THREE.Vector3(0,0,1).applyAxisAngle(new THREE.Vector3(0,1,0),o.r);muc={p:new THREE.Vector3(...o.p).add(n.multiplyScalar(2.3)).setY(1.75),yaw:o.r}}}
+  // Nguồn tranh: (1) tệp tranh-hoso.json do Claude cập nhật mỗi ngày từ Phòng tranh của app Hồ sơ học tập; (2) tranh thầy treo tay (db)
+  let hsList=[],dbList=[],nxMap={};
+  const veUrl=t=>({...t,url:__blobURL(t.assetId),img:null});
+  let daChon=false;
+  function gop(){if(!daChon&&(hsList.length||dbList.length)){daChon=true;const l=[...hsList,...dbList].map(t=>t.lop).filter(Boolean).sort((x,y)=>soLop(x).localeCompare(soLop(y)));lopHT=l[0]||''}const cu=new Map(dsCu.map(t=>[t.id,t.img]));ds=[...hsList,...dbList].sort((a,b)=>(a.luc||0)-(b.luc||0));ds.forEach(t=>{t.img=cu.get(t.id)||null;if(nxMap[t.id])t.nhanXet=nxMap[t.id]});dsCu=ds;hienThi()}
+  function napTuDb(snap){const v=snap.docs.map(d=>({...d.data(),id:d.id}));nxMap={};v.filter(x=>x.loai==='nx').forEach(x=>nxMap[x.cho]=x.nhanXet);dbList=v.filter(x=>x.assetId).map(veUrl);gop()}
+  let dsCu=[];
+  hienThi();
+  fetch('tranh-hoso.json').then(r=>r.ok?r.json():[]).then(a=>{hsList=(Array.isArray(a)?a:[]).filter(t=>t&&t.assetId).map(veUrl);gop()}).catch(()=>{});
+  (async()=>{try{db=await window.claude?.use?.('db');assets=await window.claude?.use?.('assets')}catch(e){}
+    if(!db){$('#galTrangThai').textContent='Chế độ xem thử: tranh treo lên chỉ ở lại đến khi tải lại trang.';return}
+    if(!assets)$('#formTranh').classList.add('hide');
+    const hen=setTimeout(()=>$('#galTrangThai').textContent='Kết nối chậm, tranh đã lưu sẽ hiện khi tải xong.',10000);
+    db.collection('phongtranh').onSnapshot(s=>{clearTimeout(hen);$('#galTrangThai').textContent='';napTuDb(s)},e=>{clearTimeout(hen);$('#galTrangThai').textContent='Chưa đọc được phòng tranh: '+(e?.message||'')})})();
+  function thuNho(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>ok({blob:b,canvas:c}),'image/jpeg',.86)};im.onerror=no;im.src=u})}
+  $('#formTranh').addEventListener('submit',async e=>{e.preventDefault();const f=$('#fTranh').files[0];if(!f){toast('Thầy chọn ảnh sản phẩm trước nhé.');return}
+    const meta={ten:$('#fTen').value.trim()||'Sản phẩm',lop:$('#fLop').value.trim().replace(/^lớp\s*/i,''),chuDe:$('#fCd').value.trim(),luc:Date.now(),nguon:'tay'};
+    $('#fGui').disabled=true;$('#galTrangThai').textContent='Đang treo tranh…';
+    try{const {blob,canvas}=await thuNho(f);
+      if(db&&assets){const a=await assets.upload(blob);await db.doc('phongtranh/t'+meta.luc).set({...meta,assetId:a.id});toast('Đã treo tranh lên tường.')}
+      else{ds=[...ds,{...meta,img:canvas}];dsCu=ds;hienThi();toast('Đã treo (chỉ trong lần mở này).')}
+      $('#formTranh').reset();$('#galTrangThai').textContent=''}catch(err){$('#galTrangThai').textContent='Chưa treo được: '+(err?.message||'lỗi')}finally{$('#fGui').disabled=false}});
+  $('#xemXoa').onclick=async()=>{if(!dangXem?.id||!db)return;if($('#xemXoa').dataset.ok!=='1'){$('#xemXoa').dataset.ok='1';$('#xemXoa').textContent='Bấm lần nữa để gỡ';setTimeout(()=>{$('#xemXoa').dataset.ok='';$('#xemXoa').textContent='Gỡ khỏi phòng tranh'},3000);return}
+    try{await db.doc('phongtranh/'+dangXem.id).delete();$('#xemTranh').classList.add('hide');toast('Đã gỡ tranh.')}catch(e){toast('Chưa gỡ được tranh.')}};
+  $('#aiNx').onclick=async()=>{if(!canAI()||!dangXem)return;const o=$('#xemNx');o.classList.remove('hide');o.textContent='Đang xem sản phẩm…';
+    try{const im=dangXem.img||(dangXem.img=await taiAnh(dangXem.url));const c=document.createElement('canvas'),k=Math.min(1,1200/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+      const v=await sample.json(`${NEN}\n\nNhận xét sản phẩm Mĩ thuật trong ảnh của một bé lớp ${dangXem.lop||LOP}${dangXem.chuDe?', chủ đề "'+dangXem.chuDe+'"':''}, tên sản phẩm "${dangXem.ten}". Theo tinh thần Thông tư 27: nói cụ thể điều nhìn thấy trong ảnh (bố cục, hình, nét, màu, đậm nhạt, ý tưởng), không khen chung chung. Trả về JSON: {"uu_diem":"1–2 câu","can_co_gang":"1 câu","goi_y":"1 câu: một việc cụ thể bé làm được ở bài sau"}`,{images:[blob]});
+      const txt=`Ưu điểm: ${v?.uu_diem||''}\nCần cố gắng: ${v?.can_co_gang||''}\nGợi ý: ${v?.goi_y||''}`;o.textContent=txt;
+      if(db&&assets&&dangXem.id){try{if(dangXem.nguon==='hoso')await db.doc('phongtranh/nx_'+dangXem.id).set({loai:'nx',cho:dangXem.id,nhanXet:txt});else await db.doc('phongtranh/'+dangXem.id).update({nhanXet:txt})}catch(e){}}}catch(e){o.textContent=aiLoi(e)}};
+}
+
+/* ===== NGĂN TRỢ LÝ (chat) ===== */
+const lichSu=[];
+const GOI=['Trò chơi khởi động 5 phút cho tiết vẽ','Câu hỏi gợi mở cho chủ đề Quê hương em','Cách hướng dẫn các bé vẽ khối trụ','Cách dạy đậm nhạt cho lớp 3','Ý tưởng sản phẩm tái chế từ vỏ hộp'];
+$('#goiY').innerHTML=GOI.map(g=>`<button type="button">${g}</button>`).join('');
+$('#goiY').onclick=e=>{const b=e.target.closest('button');if(b){$('#chatIn').value=b.textContent;$('#formChat').requestSubmit()}};
+const them=(ai,t)=>{const d=document.createElement('div');d.className='msg '+(ai?'a':'u');d.textContent=t;$('#chat').append(d);$('#chat').scrollTop=1e6;return d};
+$('#moTroLy').onclick=()=>{$('#drawer').classList.add('mo');$('#chatIn').focus()};$('#dongTroLy').onclick=()=>$('#drawer').classList.remove('mo');
+$('#xoaChat').onclick=()=>{lichSu.length=0;$$('#chat .msg').slice(1).forEach(m=>m.remove())};
+$('#formChat').addEventListener('submit',async e=>{e.preventDefault();const q=$('#chatIn').value.trim();if(!q)return;if(!canAI())return;$('#chatIn').value='';them(false,q);
+  const phong=location.hash.slice(1)||'tinh-vat';const ngucanh=phong==='tinh-vat'&&tv?' Bàn tĩnh vật hiện tại: '+tv.moTa():'';
+  lichSu.push({role:'user',content:(lichSu.length?'':NEN+`\nThầy đang dạy lớp ${LOP}, đang mở phòng "${phong}".${ngucanh}\n\n`)+q});
+  const d=them(true,'…');try{const r=await sample(lichSu,{onText:({text})=>{d.textContent=text;$('#chat').scrollTop=1e6},cache:false});d.textContent=r.text;lichSu.push({role:'assistant',content:r.text})}catch(err){d.textContent=aiLoi(err);lichSu.pop()}});
+
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
