@@ -1,0 +1,34 @@
+name: Dua len trang
+# Mỗi lần docs/ đổi: kiểm từng tệp rồi cập nhật trang cho người dùng và cho app tải.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docs/**', '.github/workflows/dua-len-trang.yml']
+concurrency: { group: trang, cancel-in-progress: false }
+jobs:
+  trang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: read, pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.dua.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiem tung tep
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          d = open('docs/ban.txt', encoding='utf8').read().splitlines()
+          assert d[0] == 'TK-XUONG 1'
+          for l in d[3:]:
+              h, n, p = l.split(' ', 2); b = open('docs/' + p, 'rb').read()
+              assert len(b) == int(n) and hashlib.sha256(b).hexdigest() == h, p
+          print(d[1], len(d) - 3, 'tep dung')
+          PY
+          test ! -e docs/tranh-hoso.json
+          ! grep -rlE "me-nau-an|gio-ra-choi|lenhTo" docs/js docs/mau/kho/kho.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: docs }
+      - id: dua
+        uses: actions/deploy-pages@v4

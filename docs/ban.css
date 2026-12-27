@@ -1,0 +1,21 @@
+/* Thẻ khoá, hộp mở khoá, nhãn tài khoản */
+.sbKhoa{position:relative;border-style:dashed}
+.sbThe.sbKhoa .sbAnh{display:grid;place-content:center;justify-items:center;gap:4px;background:light-dark(#efe9dc,#232738)}
+.sbKhoa .sbAnh i{font-style:normal;font-size:34px;line-height:1}
+.sbKhoa .sbAnh em{font:700 14px/1 var(--fh);color:#1b1d2a;background:var(--sun);padding:6px 12px 4px;border-radius:999px}
+#nangCap{background:var(--sun);color:#1b1d2a;border-color:var(--sun)}
+.tkPro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(16,18,28,.6);overflow:auto}
+.tkPro>div{width:min(560px,100%);background:var(--card);color:var(--ink);border-radius:22px;padding:22px;display:grid;gap:14px}
+.tkPro h2{font-size:30px}.tkPro p{margin:0}
+.tkPro ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.tkPro .nut{display:flex;flex-wrap:wrap;gap:8px}
+.tkPro .nut a{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:12px;font-weight:600;text-decoration:none;background:var(--blue);color:#fff}
+.tkPro .nut a.phu{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:560px){.tkPro h2{font-size:26px}}
+#tkCap{text-decoration:none;min-height:40px;line-height:26px;font-size:13px;font-weight:600;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tkCap.gan{background:var(--sun);color:#1b1d2a;border-color:var(--sun)}
+.tkPro .gia:empty{display:none}
+/* Trợ lý AI chỉ chạy ở bản trong Claude của tác giả */
+.aiBox,#moTroLy{display:none!important}
+@media(max-width:700px){header .mon{display:none}.tools{width:100%;flex-wrap:wrap}.tools select{flex:none;width:98px}.tools .ai2{flex:none;padding:8px 10px;font-size:14px;white-space:nowrap}#tkCap{max-width:100%;order:-1}nav.phong{scrollbar-width:none}}
+.sbThe small,#sbNhan{color:light-dark(#2340c8,#9fb0ff)!important}

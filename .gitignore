@@ -1,0 +1,9 @@
+ra/
+build/
+.gradle/
+local.properties
+*.jks
+*.keystore
+signing-key-info.txt
+tranh-hoso.json
+node_modules/
