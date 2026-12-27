@@ -26,7 +26,7 @@ const MAU=[
 ].map(([id,ten,nhom,m,khoi,mot])=>({id,ten,nhom,m,khoi,mot:!!mot,glb:(id==='Tinh-vat'?'mau/Tinh-vat.glb':'ph:'+id),anh:'mau/anh/'+id+'.webp',nguon:id==='Tinh-vat'?'':PH(id)}));
 /* Kho thiên nhiên: 110 mẫu theo danh mục của thầy (97 mẫu mới + 13 mẫu đã có ở trên). Mẫu chưa có trong trang này mở ở bản cài đặt. */
 const TN_CO=['calathea_orbifolia_01','dandelion_01','single_root'];
-const BAN_CAI='https://tk23kid-xuong-mi-thuat.pages.dev/';
+const BAN_CAI='https://tk23kid-xuong.kimtinh2017.workers.dev/';
 const PH_DUOC=true; /* bản cài đặt: true (tải được thẳng từ Poly Haven) */
 TN.forEach(([id,ten,nhom])=>MAU.push({id,ten,nhom,m:nhom==='cay'?.36:nhom==='tv'?.18:.3,khoi:nhom==='cay'?'non':'cau',mot:true,tn:1,glb:'ph:'+id,anh:TN_CO.includes(id)?'mau/anh/'+id+'.webp':'https://cdn.polyhaven.com/asset_img/thumbs/'+id+'.png?width=160&height=120',nguon:PH(id)}));
 const NHOM={cay:'Thiên nhiên · cây lá & rễ',da:'Thiên nhiên · đá & bờ biển',tv:'Thiên nhiên · đá Mặt Trăng',binh:'Bình & đồ dùng',qua:'Quả & củ',tuong:'Tượng & đồ chơi',do:'Đồ vật xưa',hoa:'Hoa & vỏ ốc',bo:'Bộ mẫu',khoi:'Khối & mẫu đơn giản'};
