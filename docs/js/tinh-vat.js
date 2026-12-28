@@ -214,10 +214,10 @@ export async function khoiDong(ctx){
     else{g.fillStyle=n==='tv'?'#9c9ca4':'#8f8676';g.beginPath();g.moveTo(32,96);g.lineTo(52,50);g.lineTo(86,38);g.lineTo(122,58);g.lineTo(132,96);g.closePath();g.fill();g.fillStyle='rgba(255,255,255,.25)';g.beginPath();g.moveTo(52,50);g.lineTo(86,38);g.lineTo(80,70);g.closePath();g.fill();if(n==='tv'){g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.arc(96,72,7,0,7);g.arc(66,82,5,0,7);g.fill()}}
     return c.toDataURL()}
   function veKho(){const n=$('#tvNhom').value,q=$('#tvTim').value.trim().toLowerCase(),box=$('#tvKho');box.textContent='';
-    const them=(ten,hinh,bam)=>{const b=document.createElement('button');b.className='sbO';b.append(hinh);const s=document.createElement('span');s.textContent=ten;b.append(s);b.onclick=bam;box.append(b)};
-    for(const m of MAU){if(n&&m.nhom!==n)continue;if(q&&!m.ten.toLowerCase().includes(q))continue;const im=new Image();im.alt='';im.loading='lazy';im.style.cssText='width:80px;height:60px;object-fit:contain';im.onerror=()=>{im.onerror=null;im.src=iconTN(m.nhom)};im.src=m.anh;them(m.ten+(m.glb.startsWith('ph:')&&!PH_DUOC?' ↗':''),im,async()=>{toast('Đang tải '+m.ten+'…');try{const g=await taoVat(m.id,(Math.random()-.5)*2,(Math.random()-.5)*1.2);chonVat(g)}catch(e){if(e?.message==='ph'){toast('Mẫu này mở ở bản cài đặt (tải trực tiếp từ Poly Haven).');open(BAN_CAI+'?mau='+encodeURIComponent(m.id)+'#tinh-vat','_blank','noopener')}else toast('Chưa tải được mô hình này.')}})}
+    const them=(ten,hinh,bam,ma)=>{const b=document.createElement('button');b.className='sbO';b.append(hinh);const s=document.createElement('span');s.textContent=ten;b.append(s);b.onclick=bam;if(ma)tkHan.nut(b,'vat',ma,ten);box.append(b)};
+    for(const m of MAU){if(n&&m.nhom!==n)continue;if(q&&!m.ten.toLowerCase().includes(q))continue;const im=new Image();im.alt='';im.loading='lazy';im.style.cssText='width:80px;height:60px;object-fit:contain';im.onerror=()=>{im.onerror=null;im.src=iconTN(m.nhom)};im.src=m.anh;them(m.ten+(m.glb.startsWith('ph:')&&!PH_DUOC?' ↗':''),im,async()=>{toast('Đang tải '+m.ten+'…');try{const g=await taoVat(m.id,(Math.random()-.5)*2,(Math.random()-.5)*1.2);chonVat(g)}catch(e){if(e?.message==='ph'){toast('Mẫu này mở ở bản cài đặt (tải trực tiếp từ Poly Haven).');open(BAN_CAI+'?mau='+encodeURIComponent(m.id)+'#tinh-vat','_blank','noopener')}else toast('Chưa tải được mô hình này.')}},m.id)}
     for(const[id,v]of nhap){if(n&&n!=='bo')continue;if(q&&!v.ten.toLowerCase().includes(q))continue;const c=document.createElement('canvas');c.width=80;c.height=60;them(v.ten+' (nhập)',c,async()=>{const g=await taoVat(id,0,.3);chonVat(g)})}
-    if(!n||n==='khoi')for(const[id,v]of Object.entries(DON)){if(q&&!v.ten.toLowerCase().includes(q))continue;const c=iconDon(id);c.style.cssText='width:80px;height:60px';them(v.ten,c,async()=>{const g=await taoVat(id,(Math.random()-.5)*2,(Math.random()-.5)*1.2);chonVat(g)})}}
+    if(!n||n==='khoi')for(const[id,v]of Object.entries(DON)){if(q&&!v.ten.toLowerCase().includes(q))continue;const c=iconDon(id);c.style.cssText='width:80px;height:60px';them(v.ten,c,async()=>{const g=await taoVat(id,(Math.random()-.5)*2,(Math.random()-.5)*1.2);chonVat(g)},id)}}
   $('#tvNhom').onchange=veKho;$('#tvTim').oninput=veKho;
   /* ---------- nhập mẫu GLB & ảnh quan sát ---------- */
   let demNhap=0;
@@ -235,7 +235,7 @@ export async function khoiDong(ctx){
   new ResizeObserver(coGian).observe(stage);datDen();
   ren.setAnimationLoop(()=>{if(stage.offsetParent===null)return;hoatTach.forEach(m=>{if(m.userData.dich)m.position.lerp(m.userData.dich,.12)});ctl.update();ren.render(scene,cam)});
   veKho();
-  {const qm=new URLSearchParams(location.search).get('mau');if(qm&&timMau(qm))setTimeout(()=>taoVat(qm,0,.3).then(g=>{chonVat(g);toast('Đã đặt mẫu '+timMau(qm).ten+' lên bàn.')}).catch(()=>toast('Chưa tải được mẫu này.')),400)}
+  {const qm=new URLSearchParams(location.search).get('mau');if(qm&&timMau(qm)&&tkHan.co('vat',qm))setTimeout(()=>taoVat(qm,0,.3).then(g=>{chonVat(g);toast('Đã đặt mẫu '+timMau(qm).ten+' lên bàn.')}).catch(()=>toast('Chưa tải được mẫu này.')),400)}
   const h=window.claude?.hot?.data;await napBo(h?.scene?.length?h.scene:BO.goc);
   window.claude?.hot?.snapshot?.(()=>({scene:serialize()}));
 

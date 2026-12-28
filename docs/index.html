@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Xưởng Mĩ thuật">
 <script src="js/may-nha.js"></script>
 <script src="js/ban.js"></script>
+<script src="js/gioi-han.js"></script>
 <link rel="stylesheet" href="ban.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,9 +152,9 @@ header .ai2{background:#fff;color:var(--blue);border-color:#fff}
       <h3>Kho vật mẫu</h3>
       <div class="row"><select id="tvNhom" aria-label="Nhóm vật mẫu"></select><input type="text" id="tvTim" placeholder="Tìm vật mẫu…" aria-label="Tìm vật mẫu"></div>
       <div class="sbKhoAnh" id="tvKho" style="height:250px"></div>
-      <p class="note" style="margin:0">Mô hình 3D thật từ Poly Haven (miễn phí, CC0). Bấm để đặt lên bàn.</p>
+      <p class="note" style="margin:0">Mô hình 3D thật từ Poly Haven (CC0). Bấm để đặt lên bàn. Vật có 🔒 cần mở khoá.</p>
       <select id="tvMau" aria-label="Bộ mẫu có sẵn"><option value="">Bộ mẫu có sẵn…</option><option value="goc">Bình gốm, táo, chanh</option><option value="qua">Quả và củ</option><option value="am">Bình có quai, bát gỗ, lựu</option><option value="tuong">Tượng chân dung, tượng ngựa, vỏ ốc</option><option value="xua">Đồ vật xưa</option><option value="khoi">Cầu, hộp, trụ, nón</option></select>
-      <div class="row"><label class="nutFile">+ Nhập mẫu GLB<input type="file" id="tvNhapGlb" accept=".glb,model/gltf-binary" class="anFile"></label><label class="nutFile">+ Ảnh quan sát<input type="file" id="tvAnhQS" accept="image/*" multiple class="anFile"></label><button id="tvXemQS">Xem ảnh</button></div>
+      <div class="row"><label class="nutFile">🔒 Nhập mẫu GLB<input type="file" id="tvNhapGlb" accept=".glb,model/gltf-binary" class="anFile"></label><label class="nutFile">+ Ảnh quan sát<input type="file" id="tvAnhQS" accept="image/*" multiple class="anFile"></label><button id="tvXemQS">Xem ảnh</button></div>
       <div id="tvSel" class="grp hide" style="border:0;padding:0">
         <div class="row"><b id="tvSelTen" style="flex:1 1 auto"></b><a id="tvNguon" class="note hide" target="_blank" rel="noopener" style="flex:0 0 auto">Nguồn Poly Haven ↗</a></div>
         <label>Kích thước <input type="range" id="tvSize" min="0.3" max="3" step="0.05"></label>
@@ -314,11 +315,11 @@ header .ai2{background:#fff;color:var(--blue);border-color:#fff}
     <div><h2>Tranh nhiều lớp</h2><p>Bức tranh ghép từ các lớp giấy cắt xếp chồng. Ẩn từng lớp để các bé đoán phía sau có gì, bật "Xem chiều sâu" để thấy lớp gần dịch nhiều, lớp xa dịch ít.</p></div>
     <div class="grp">
       <h3>Tranh mẫu</h3>
-      <select id="nlMau" aria-label="Tranh mẫu"><option value="xom-ven-song">Xóm ven sông</option><option value="san-truong">Sân trường em</option><option value="xom-ven-song-ai">Xóm ven sông – ảnh Gemini tái chế</option><option value="san-truong-ai">Sân trường – ảnh Gemini tái chế</option><option value="xom-ven-song-tc">Xóm ven sông – vật liệu tái chế</option><option value="san-truong-tc">Sân trường – vật liệu tái chế</option><option value="trong">Tranh trống</option><option disabled>🔒 Phố nhỏ của em (cần mở khoá)</option></select>
+      <select id="nlMau" aria-label="Tranh mẫu"><option value="xom-ven-song">Xóm ven sông</option><option value="san-truong">Sân trường em</option><option value="xom-ven-song-ai">Xóm ven sông – ảnh Gemini tái chế</option><option value="san-truong-ai">Sân trường – ảnh Gemini tái chế</option><option value="xom-ven-song-tc">Xóm ven sông – vật liệu tái chế</option><option value="san-truong-tc">Sân trường – vật liệu tái chế</option><option value="trong">Tranh trống</option><option value="pho-nho">Phố nhỏ của em</option></select>
       <div class="row"><select id="nlHinh" aria-label="Chọn hình để thêm"></select><button class="pri" id="nlThem" style="flex:0 0 auto">+ Hình</button></div>
       <label class="row" style="gap:8px"><input type="file" id="nlNhap" accept="image/*" style="flex:1 1 100%"></label>
       <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="nlXoaNen" checked> Tự xóa nền trắng của ảnh nhập</label>
-      <p class="note" style="margin:0">Nhập được tranh vẽ của bé hoặc ảnh tạo bằng AI (nền trắng sẽ được xóa).</p>
+      <p class="note" style="margin:0">🔒 Nhập tranh vẽ của bé hoặc ảnh AI: cần mở khoá.</p>
     </div>
     <div class="grp">
       <h3>Vật liệu tái chế &amp; chuyển động</h3>
@@ -378,7 +379,7 @@ header .ai2{background:#fff;color:var(--blue);border-color:#fff}
       <div class="sbGapNut"><b>Nền gấp một tranh</b><p class="note">Kéo vạch đỏ tới chân nhà, chân cây. Phần trên dựng làm hậu cảnh, phần dưới nằm ra làm sàn.</p>
         <label>Phóng tranh <input type="range" id="sbGapZ" min="1" max="2.5" step=".01"></label>
         <label>Trải sàn <input type="range" id="sbGapS" min="0" max="1" step=".01"></label>
-        <div class="sbGapHang"><button id="sbGapLai">Về mức gợi ý</button><button id="sbGapIn">🔒 In tờ nền gấp</button><button id="sbGapChon">Tranh của thầy…</button><input type="file" id="sbGapTep" accept="image/*" hidden></div></div>
+        <div class="sbGapHang"><button id="sbGapLai">Về mức gợi ý</button><button id="sbGapIn">🔒 In tờ nền gấp</button><button id="sbGapChon">🔒 Tranh của thầy…</button><input type="file" id="sbGapTep" accept="image/*" hidden></div></div>
     </div>
     <div class="sbCongCu">
       <select id="sbDang" aria-label="Dạng sa bàn"></select>
@@ -404,7 +405,7 @@ header .ai2{background:#fff;color:var(--blue);border-color:#fff}
       <div class="sbKhoAnh" id="sbKhoAnh"></div>
       <input type="file" id="sbNhap" accept="image/*" aria-label="Nhập hình">
       <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sbXoaNen" checked> Tự xóa nền trắng</label>
-      <p class="note" style="margin:0">Nhập tranh bé vẽ hoặc ảnh AI nền trắng: hình thành tấm giấy đứng.</p>
+      <p class="note" style="margin:0">🔒 Nhập tranh bé vẽ thành tấm giấy đứng: cần mở khoá.</p>
     </div>
     <div id="sbSel" class="grp hide"><b id="sbSelTen"></b>
       <label>Cỡ hình <input type="range" id="sbCo" min="0.3" max="2.5" step="0.05"></label>
@@ -469,7 +470,7 @@ header .ai2{background:#fff;color:var(--blue);border-color:#fff}
       <div class="row"><input type="text" id="fLop" placeholder="Lớp (ví dụ: 3/2)"><input type="text" id="fCd" placeholder="Chủ đề"></div>
       <button class="pri" type="submit" id="fGui">Treo lên tường</button>
       <p class="note">Chỉ chụp sản phẩm, không chụp mặt các bé. Không ghi họ tên đầy đủ.</p>
-      <p class="note" id="galTrangThai"></p>
+      <p class="note">Bản miễn phí treo được 3 tranh.</p><p class="note" id="galTrangThai"></p>
       <p class="note">Tranh thầy đưa lên Phòng tranh trong app Hồ sơ học tập sẽ tự chuyển sang đây mỗi ngày, xếp vào phòng của từng lớp.</p>
     </form>
   </aside>
@@ -727,6 +728,7 @@ function initGal(){
     db.collection('phongtranh').onSnapshot(s=>{clearTimeout(hen);$('#galTrangThai').textContent='';napTuDb(s)},e=>{clearTimeout(hen);$('#galTrangThai').textContent='Chưa đọc được phòng tranh: '+(e?.message||'')})})();
   function thuNho(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>ok({blob:b,canvas:c}),'image/jpeg',.86)};im.onerror=no;im.src=u})}
   $('#formTranh').addEventListener('submit',async e=>{e.preventDefault();const f=$('#fTranh').files[0];if(!f){toast('Thầy chọn ảnh sản phẩm trước nhé.');return}
+    if(!tkHan.treo(ds.filter(t=>t.nguon!=='hoso').length))return;
     const meta={ten:$('#fTen').value.trim()||'Sản phẩm',lop:$('#fLop').value.trim().replace(/^lớp\s*/i,''),chuDe:$('#fCd').value.trim(),luc:Date.now(),nguon:'tay'};
     $('#fGui').disabled=true;$('#galTrangThai').textContent='Đang treo tranh…';
     try{const {blob,canvas}=await thuNho(f);

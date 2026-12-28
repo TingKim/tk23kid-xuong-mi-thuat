@@ -15,6 +15,13 @@
 #tkCap{text-decoration:none;min-height:40px;line-height:26px;font-size:13px;font-weight:600;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tkCap.gan{background:var(--sun);color:#1b1d2a;border-color:var(--sun)}
 .tkPro .gia:empty{display:none}
+/* Giới hạn từng phòng */
+#tvKho .tkMo,#sbKhoAnh .tkMo{order:-1}
+.sbO.tkKhoa{position:relative;border-style:dashed}.sbO.tkKhoa>:not(span){opacity:.45}
+.sbO.tkKhoa::after{content:"🔒";position:absolute;right:4px;top:2px;font-size:15px;line-height:1.3}
+.tkCoKhoa.pal button:is([data-i="3"],[data-i="4"]){position:relative}.tkCoKhoa.pal button:is([data-i="3"],[data-i="4"])::after,.tkCoKhoa.loc button:is([data-l=nong],[data-l=lanh])::before{content:"🔒"}
+.tkCoKhoa.pal button:is([data-i="3"],[data-i="4"])::after{position:absolute;inset:0;display:grid;place-items:center;font-size:17px}.tkCoKhoa.loc button:is([data-l=nong],[data-l=lanh])::before{margin-right:4px}
+input[type=file].tkTepKhoa:not(.anFile){opacity:.55}
 /* Trợ lý AI chỉ chạy ở bản trong Claude của tác giả */
 .aiBox,#moTroLy{display:none!important}
 @media(max-width:700px){header .mon{display:none}.tools{width:100%;flex-wrap:wrap}.tools select{flex:none;width:98px}.tools .ai2{flex:none;padding:8px 10px;font-size:14px;white-space:nowrap}#tkCap{max-width:100%;order:-1}nav.phong{scrollbar-width:none}}

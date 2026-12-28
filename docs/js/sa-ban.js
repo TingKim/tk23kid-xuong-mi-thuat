@@ -286,11 +286,11 @@ export async function khoiDong(ctx){
   // kho ảnh rời
   $('#sbLoai').innerHTML=`<option value="">Tất cả ảnh</option><option value="ai">★ Ảnh Gemini</option><option value="phong">Phông nền</option>`+Object.entries(TEN_LOAI).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   async function veKhoAnh(){const l=$('#sbLoai').value,q=$('#sbTimAnh').value.trim().toLowerCase(),box=$('#sbKhoAnh');box.textContent='';
-    const nut=(ten,ve,bam)=>{const b=document.createElement('button');b.className='sbO';const k=document.createElement('canvas');k.width=96;k.height=72;const s=document.createElement('span');s.textContent=ten;b.append(k,s);b.onclick=bam;box.append(b);ve(k.getContext('2d'))};
+    const nut=(ten,ve,bam,ma)=>{const b=document.createElement('button');b.className='sbO';const k=document.createElement('canvas');k.width=96;k.height=72;const s=document.createElement('span');s.textContent=ten;b.append(k,s);b.onclick=bam;if(ma)tkHan.nut(b,'hinh-sa-ban',ma,ten);box.append(b);ve(k.getContext('2d'))};
     if(!l||l==='phong'||l==='ai')for(const[k,v]of Object.entries(PHONG)){if(l==='ai'&&!v.ai)continue;if(q&&!v.ten.toLowerCase().includes(q))continue;nut(v.ten,async g=>{const c=await vePhong(k);g.drawImage(c,0,0,2048,900,0,0,96,72)},async()=>{st.phong=k;$('#sbPhong').value=k;await dungKhung();ghi();toast('Đã đổi phông nền: '+v.ten)})}
     if(l==='phong')return;
     for(const h of HINH){if(h.nhom==='nen'||h.id==='hang-cay-xa'||h.id==='nui-xa')continue;if(l==='ai'?!h.ai:(l&&h.loai!==l))continue;if(q&&!h.ten.toLowerCase().includes(q))continue;
-      nut(h.ten,async g=>{const c=await anhHinh(h.id,.5);const k=Math.min(88/c.width,64/c.height);g.drawImage(c,48-c.width*k/2,36-c.height*k/2,c.width*k,c.height*k)},async()=>{const v=await themVat({id:h.id,x:+((Math.random()-.5)*4).toFixed(2),z:+((Math.random()-.5)*2).toFixed(2)});chonVat(v);ghi()})}}
+      nut(h.ten,async g=>{const c=await anhHinh(h.id,.5);const k=Math.min(88/c.width,64/c.height);g.drawImage(c,48-c.width*k/2,36-c.height*k/2,c.width*k,c.height*k)},async()=>{const v=await themVat({id:h.id,x:+((Math.random()-.5)*4).toFixed(2),z:+((Math.random()-.5)*2).toFixed(2)});chonVat(v);ghi()},h.id)}}
   addEventListener('tk23-anhai',()=>{vePhongSel();veKhoAnh()});
   $('#sbLoai').onchange=veKhoAnh;$('#sbTimAnh').oninput=veKhoAnh;
   $('#sbNhap').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const im=await docAnh(f);let c=$('#sbXoaNen').checked?catVua(xoaNen(im)):(()=>{const k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c})();
